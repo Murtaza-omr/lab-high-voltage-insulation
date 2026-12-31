@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mz-theme="circuit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 73 — High Voltage &amp; Electrical Insulation Engineering Lab | مختبر هندسة الجهد العالي والعزل الكهربائي — المطور مرتضى</title>
+<meta name="description" content="Interactive bilingual educational high-voltage and insulation engineering lab: electric field, Paschen breakdown, insulation coordination, surge arresters, creepage, corona, partial discharge, dielectric diagnostics, testing, strict CSV. Educational only.">
+<style>
+:root{--bg:#050b18;--card:rgba(13,27,48,.82);--card2:rgba(16,34,60,.9);--line:rgba(56,189,248,.28);--txt:#e8f4ff;--mut:#9db8d2;--em:#34d399;--sky:#38bdf8;--vio:#a78bfa;--red:#ef4444;--amber:#fbbf24;--r:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 600px at 85% -5%,rgba(167,139,250,.22),transparent 60%),radial-gradient(900px 550px at 5% 0%,rgba(52,211,153,.16),transparent 55%),var(--bg);color:var(--txt);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+#mzCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:.5}
+#mzGlow{position:fixed;left:0;top:0;width:340px;height:340px;will-change:transform;border-radius:50%;pointer-events:none;z-index:2;background:radial-gradient(circle,rgba(56,189,248,.20),transparent 65%);transform:translate(-50%,-50%)}
+#mzScroll{position:fixed;top:0;inset-inline-start:0;height:4px;z-index:60;width:0;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio))}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:14px 16px 40px}
+nav{position:sticky;top:10px;z-index:50;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:rgba(8,18,36,.85);backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--line);border-radius:16px;padding:9px 13px;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+nav .brand{font-weight:900;letter-spacing:.4px;background:linear-gradient(90deg,#a7f3d0,var(--sky),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{color:var(--txt);text-decoration:none;font-size:.86rem;padding:6px 10px;border-radius:999px;border:1px solid transparent;transition:.25s}
+nav a:hover{border-color:var(--line);background:rgba(56,189,248,.12);transform:translateY(-1px)}
+#langBtn{margin-inline-start:auto;cursor:pointer;border:1px solid var(--line);background:linear-gradient(90deg,rgba(52,211,153,.18),rgba(56,189,248,.18));color:var(--txt);border-radius:999px;padding:6px 16px;font-weight:700;min-height:40px}
+.hero{position:relative;margin-top:16px;border-radius:24px;padding:2px;background:conic-gradient(from var(--mz-ang,0deg),var(--em),var(--sky),var(--vio),var(--em));animation:mzspin 9s linear infinite}
+@property --mz-ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes mzspin{to{--mz-ang:360deg}}
+.hero-in{background:rgba(6,14,30,.92);border-radius:22px;padding:22px 22px 14px;overflow:hidden}
+.hero .kick{color:var(--em);font-weight:800;letter-spacing:1.2px;font-size:.8rem}
+h1{margin:6px 0 4px;font-size:clamp(1.55rem,4.6vw,2.7rem);line-height:1.25;background:linear-gradient(90deg,#a7f3d0,var(--sky),var(--vio),#a7f3d0);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mzflow 7s linear infinite;filter:drop-shadow(0 0 14px rgba(56,189,248,.35))}
+@keyframes mzflow{to{background-position:220% 0}}
+.hero p{color:var(--mut);margin:6px 0;max-width:880px}
+#heroCanvas{width:100%;height:300px;display:block;margin-top:8px}
+.warn{margin-top:14px;border:1px solid rgba(251,191,36,.55);background:linear-gradient(90deg,rgba(251,191,36,.14),rgba(239,68,68,.12));border-radius:16px;padding:14px 16px;font-weight:700}
+.warn .ic{display:inline-block;animation:mzpulse 1.6s ease-in-out infinite}
+@keyframes mzpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+section{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 10px 34px rgba(0,0,0,.38);scroll-margin-top:92px;position:relative;overflow:hidden}
+section::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));background-size:220% 100%;animation:mzflow 6s linear infinite}
+h2{margin:0 0 8px;font-size:1.28rem;display:flex;gap:10px;align-items:center}
+h2 .n{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,rgba(52,211,153,.35),rgba(167,139,250,.35));border:1px solid var(--line);animation:mzfloat 3.2s ease-in-out infinite}
+@keyframes mzfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.lead{color:var(--mut);margin:4px 0 12px}
+.eq{direction:ltr;text-align:start;background:rgba(4,12,24,.75);border:1px solid rgba(56,189,248,.22);border-radius:12px;padding:10px 14px;font-family:ui-monospace,Consolas,monospace;font-size:.92rem;color:#bae6fd;overflow-x:auto;white-space:nowrap}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:11px;margin-top:13px}
+.f label{display:block;font-size:.83rem;color:var(--mut);margin-bottom:4px}
+.f input,.f select{width:100%;background:rgba(4,12,24,.85);color:var(--txt);border:1px solid var(--line);border-radius:11px;padding:10px 11px;font-size:1rem;min-height:44px;direction:ltr;text-align:start}
+.f input:focus,.f select:focus{outline:2px solid var(--sky);outline-offset:1px}
+.f .u{color:var(--mut);font-size:.78rem}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin-top:13px}
+.res .cell{background:var(--card2);border:1px solid rgba(56,189,248,.2);border-radius:13px;padding:10px 13px;transition:.25s}
+.res .cell:hover{transform:translateY(-2px);border-color:var(--sky)}
+.res .rl{font-size:.8rem;color:var(--mut)}
+.res .rv{font-size:1.22rem;font-weight:900;direction:ltr;text-align:start;background:linear-gradient(90deg,#a7f3d0,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:anywhere}
+.res .ru{font-size:.78rem;color:var(--mut);direction:ltr;text-align:start}
+.note{margin-top:11px;border-inline-start:4px solid var(--amber);background:rgba(251,191,36,.08);border-radius:10px;padding:9px 13px;color:#fde68a;font-size:.92rem}
+.note:empty{display:none}
+canvas.chart{width:100%;height:230px;display:block;margin-top:13px;background:rgba(4,12,24,.7);border:1px solid rgba(56,189,248,.16);border-radius:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin-top:14px}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:15px;padding:12px 13px;position:relative;overflow:hidden;animation:mzglow 3.4s ease-in-out infinite}
+.kpi:nth-child(3n){animation-delay:.7s}.kpi:nth-child(3n+1){animation-delay:1.3s}
+@keyframes mzglow{0%,100%{box-shadow:0 0 0 rgba(56,189,248,0)}50%{box-shadow:0 0 18px rgba(56,189,248,.28)}}
+.kpi::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));background-size:220% 100%;animation:mzflow 5s linear infinite}
+.kpi .kl{font-size:.8rem;color:var(--mut)}
+.kpi .kv{overflow-wrap:anywhere;font-size:1.42rem;font-weight:900;background:linear-gradient(90deg,#a7f3d0,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr;text-align:start}
+.kpi .ku{font-size:.78rem;color:var(--mut);direction:ltr;text-align:start}
+.btn{cursor:pointer;border:1px solid var(--line);color:#04121f;font-weight:800;border-radius:999px;padding:10px 18px;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));background-size:220% 100%;animation:mzflow 6s linear infinite;min-height:44px;transition:.25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:rgba(56,189,248,.12);color:var(--txt)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
+#errBox{display:none;margin-top:13px;border:1px solid rgba(239,68,68,.6);background:rgba(239,68,68,.13);border-radius:13px;padding:11px 15px;font-weight:700}
+#eventLog{margin-top:13px;background:rgba(4,12,24,.75);border:1px solid rgba(56,189,248,.2);border-radius:13px;padding:11px 15px;max-height:150px;overflow:auto;font-size:.88rem;color:var(--mut)}
+#eventLog div{padding:2px 0;border-bottom:1px dashed rgba(56,189,248,.12)}
+textarea{width:100%;min-height:170px;font-size:16px;background:rgba(4,12,24,.85);color:var(--txt);border:1px solid var(--line);border-radius:13px;padding:12px;font-family:ui-monospace,Consolas,monospace;direction:ltr;text-align:left}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.88rem}
+th,td{border:1px solid rgba(56,189,248,.2);padding:7px 9px;text-align:start}
+th{background:rgba(56,189,248,.14)}
+td.num{direction:ltr;text-align:start}
+.tblwrap{overflow-x:auto}
+footer{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;text-align:center}
+footer a{color:var(--sky);text-decoration:none;font-weight:700}
+#sabBtn{position:fixed;bottom:20px;inset-inline-end:20px;z-index:80;width:68px;height:68px;border-radius:50%;border:3px solid rgba(255,255,255,.75);cursor:pointer;background:radial-gradient(circle at 32% 28%,#fca5a5,#ef4444 55%,#991b1b);box-shadow:0 10px 30px rgba(239,68,68,.5);animation:mzfloat 3s ease-in-out infinite}
+#sabBtn .eye{position:absolute;top:20px;width:15px;height:19px;background:#fff;border-radius:50%;overflow:hidden}
+#sabBtn .eye.l{inset-inline-start:15px}#sabBtn .eye.r{inset-inline-end:15px}
+#sabBtn .pupil{position:absolute;width:7px;height:7px;border-radius:50%;background:#111827;top:6px;left:4px}
+#sabPanel{position:fixed;bottom:100px;inset-inline-end:20px;z-index:81;width:min(390px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 130px));display:none;flex-direction:column;background:rgba(7,16,34,.97);border:1px solid var(--line);border-radius:20px;box-shadow:0 22px 60px rgba(0,0,0,.6);overflow:hidden}
+#sabPanel.open{display:flex}
+.sab-head{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:linear-gradient(90deg,rgba(239,68,68,.35),rgba(167,139,250,.3));font-weight:900}
+.sab-head button{background:none;border:none;color:var(--txt);font-size:1.4rem;cursor:pointer;min-width:44px;min-height:44px}
+#sabMsgs{flex:1;overflow:auto;padding:13px;display:flex;flex-direction:column;gap:9px;min-height:180px}
+.msg{max-width:88%;padding:9px 13px;border-radius:15px;font-size:.93rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.bot{background:rgba(56,189,248,.15);border:1px solid rgba(56,189,248,.3);align-self:flex-start}
+.msg.me{background:rgba(52,211,153,.2);border:1px solid rgba(52,211,153,.4);align-self:flex-end}
+.quick{display:flex;gap:7px;flex-wrap:wrap;padding:0 13px 10px}
+.quick button{cursor:pointer;border:1px solid var(--line);background:rgba(56,189,248,.12);color:var(--txt);border-radius:999px;padding:8px 13px;min-height:40px}
+.sab-in{display:flex;gap:8px;padding:11px;border-top:1px solid var(--line)}
+.sab-in input{flex:1;font-size:16px;background:rgba(4,12,24,.9);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:11px 15px;min-height:44px}
+@media(max-width:640px){nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}section,nav{backdrop-filter:none;-webkit-backdrop-filter:none}.btn{min-height:44px}.f input{min-height:44px}.quick button{min-height:44px;padding:10px 14px}footer a{display:inline-block;padding:10px 4px}#heroCanvas{height:195px}section{padding:15px;scroll-margin-top:84px}.kpi .kv{font-size:1.22rem}nav{gap:5px;padding:7px 9px}nav .brand{display:none}nav a{font-size:.8rem;padding:8px 10px;min-height:44px;display:inline-flex;align-items:center}#langBtn{min-height:44px;order:-1;flex:none}.fields{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}.res{grid-template-columns:1fr}}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:100;background:#082f49;color:#e8f4ff;padding:10px 16px;border-radius:999px;border:1px solid var(--sky);transition:top .2s}
+.skip:focus{top:12px}
+.f select{text-align:start}
+[dir="rtl"] .f select{direction:rtl;text-align:right}
+[dir="ltr"] .f select{direction:ltr;text-align:left}
+.f input[aria-invalid="true"],.f select[aria-invalid="true"]{border-color:var(--red);outline:2px solid rgba(239,68,68,.55)}
+.csvlab{display:block;font-weight:700;margin-top:13px}
+@media(forced-colors:active){body,section,footer,nav,.kpi,.res .cell,.hero-in{background:Canvas!important;color:CanvasText!important}h1,nav .brand,.kpi .kv,.res .rv{background:none!important;color:CanvasText!important;-webkit-text-fill-color:CanvasText!important;filter:none}.btn,#langBtn,.quick button{background:ButtonFace!important;color:ButtonText!important;border:1px solid ButtonText!important}a{color:LinkText!important}.warn,.note,#errBox{border:2px solid CanvasText!important;color:CanvasText!important;background:Canvas!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#mzCanvas,#mzGlow{display:none}}
+</style>
+</head>
+<body>
+<div id="mzScroll"></div><canvas id="mzCanvas" aria-hidden="true"></canvas><div id="mzGlow" aria-hidden="true"></div>
+<a class="skip" href="#main" data-ar="تخطَّ إلى المحتوى" data-en="Skip to content">تخطَّ إلى المحتوى</a>
+<div class="wrap">
+<nav aria-label="LAB 73">
+<span class="brand">MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</span>
+<a href="#dashboard" data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</a>
+<a href="#m1" data-ar="المجال" data-en="Field">المجال</a>
+<a href="#m2" data-ar="باشن" data-en="Paschen">باشن</a>
+<a href="#m3" data-ar="التنسيق" data-en="Coordination">التنسيق</a>
+<a href="#m4" data-ar="المانعة" data-en="Arrester">المانعة</a>
+<a href="#m5" data-ar="الزحف" data-en="Creepage">الزحف</a>
+<a href="#m6" data-ar="كورونا" data-en="Corona">كورونا</a>
+<a href="#m7" data-ar="تفريغ جزئي" data-en="PD">تفريغ جزئي</a>
+<a href="#m8" data-ar="العزل الصلب" data-en="Solid insulation">العزل الصلب</a>
+<a href="#m9" data-ar="الاختبار" data-en="Testing">الاختبار</a>
+<a href="#m10" data-ar="CSV" data-en="CSV">CSV</a>
+<a href="#refs" data-ar="مراجع" data-en="References">مراجع</a>
+<button id="langBtn" type="button" lang="en">English</button></nav>
+
+<header class="hero"><div class="hero-in">
+<div class="kick">LAB 73 · Developer: MURTAZA</div>
+<h1 data-ar="مختبر هندسة الجهد العالي والعزل الكهربائي" data-en="High Voltage &amp; Electrical Insulation Engineering Lab">مختبر هندسة الجهد العالي والعزل الكهربائي</h1>
+<p data-ar="عشرة أقسام تفاعلية بحسابات حية: المجال الكهربائي والهندسة، انهيار الغاز (باشن)، تنسيق العزل، مانعة الصواعق، الزحف والخلوص، كورونا (بيك)، التفريغ الجزئي وtan δ، العزل الصلب/السائل وتدرج المجال، جهد الاختبار والطاقة المخزنة، وتحليل CSV صارم لقياسات التفريغ الجزئي وtan δ — مع لوحة 14 مؤشراً محسوباً وصابونة AI." data-en="Ten interactive modules with live calculations: electric field & geometry, gas breakdown (Paschen), insulation coordination, surge arrester, creepage & clearances, corona (Peek), partial discharge & tan δ, solid/liquid insulation & field grading, test voltage & stored energy, and strict CSV analysis of PD / tan-delta records — with a 14-KPI dashboard and Sabouna AI.">عشرة أقسام تفاعلية بحسابات حية: المجال الكهربائي والهندسة، انهيار الغاز (باشن)، تنسيق العزل، مانعة الصواعق، الزحف والخلوص، كورونا (بيك)، التفريغ الجزئي وtan δ، العزل الصلب/السائل وتدرج المجال، جهد الاختبار والطاقة المخزنة، وتحليل CSV صارم لقياسات التفريغ الجزئي وtan δ — مع لوحة 14 مؤشراً محسوباً وصابونة AI.</p>
+<p><strong data-ar="المطور مرتضى / Developer Mortada" data-en="المطور مرتضى / Developer Mortada">المطور مرتضى / Developer Mortada</strong></p>
+<canvas id="heroCanvas" role="img" aria-label="مشهد متحرك: عازل معلق وشرارات برق وخطوط مجال" data-aria-ar="مشهد متحرك: عازل معلق وشرارات برق وخطوط مجال" data-aria-en="Animated scene: suspension insulator, lightning arcs and field lines"></canvas>
+</div></header>
+
+<div class="warn" role="alert"><span class="ic">⚡</span> <span data-ar="تحذير سلامة وتعليم فقط: هذا المختبر تعليمي بنماذج مبسّطة/تجريبية موسومة — ليس تصميم عزل، ولا تعليمات بناء معدات جهد عالٍ، ولا بديلاً عن المواصفات. الجهد العالي قاتل: الطاقة المخزنة في المكثفات والعوازل قد تقتل حتى بعد الفصل. العمل الحقيقي على الجهد العالي للأشخاص المؤهلين والمخوّلين فقط مع التأريض والتفريغ وإجراءات السلامة المعتمدة." data-en="Safety warning, education only: this lab is educational with labelled simplified/empirical models — not insulation design, not HV equipment construction instructions, and not a substitute for standards. High voltage kills: stored energy in capacitors and insulation can be lethal even after disconnection. Real HV work is for qualified, authorised personnel only, with earthing, discharge and approved safety procedures.">تحذير سلامة وتعليم فقط: هذا المختبر تعليمي بنماذج مبسّطة/تجريبية موسومة — ليس تصميم عزل، ولا تعليمات بناء معدات جهد عالٍ، ولا بديلاً عن المواصفات. الجهد العالي قاتل: الطاقة المخزنة في المكثفات والعوازل قد تقتل حتى بعد الفصل. العمل الحقيقي على الجهد العالي للأشخاص المؤهلين والمخوّلين فقط مع التأريض والتفريغ وإجراءات السلامة المعتمدة.</span></div>
+
+<main id="main" tabindex="-1">
+<section id="dashboard">
+<h2><span class="n">◈</span><span data-ar="لوحة التحكم الحية — 14 مؤشراً محسوباً" data-en="Live dashboard — 14 computed KPIs">لوحة التحكم الحية — 14 مؤشراً محسوباً</span></h2>
+<p class="lead" data-ar="كل مؤشر محسوب لحظياً من مدخلات الأقسام العشرة أدناه؛ غيّر أي قيمة وستتحدث اللوحة والرسوم فوراً. المدخلات غير الصالحة تعرض خطأ صريحاً والمؤشرات — بدل NaN أبداً." data-en="Every KPI is computed live from the ten module inputs below; change any value and the dashboard and charts update immediately. Invalid inputs show an explicit error and KPIs show —, never NaN.">كل مؤشر محسوب لحظياً من مدخلات الأقسام العشرة أدناه؛ غيّر أي قيمة وستتحدث اللوحة والرسوم فوراً. المدخلات غير الصالحة تعرض خطأ صريحاً والمؤشرات — بدل NaN أبداً.</p>
+<div id="errBox" role="alert"></div>
+<div class="kpis" id="kpiGrid"></div>
+<canvas class="chart" id="chartDash" role="img" aria-label="رسم هوامش العزل النسبية" data-aria-ar="رسم هوامش العزل النسبية" data-aria-en="Relative insulation margins chart"></canvas>
+<div class="btnrow">
+<button class="btn" id="expCsv" type="button" data-ar="تصدير النتائج CSV" data-en="Export results CSV">تصدير النتائج CSV</button>
+<button class="btn ghost" id="expJson" type="button" data-ar="تصدير النتائج JSON" data-en="Export results JSON">تصدير النتائج JSON</button>
+<span id="expStatus" aria-live="polite"></span>
+</div>
+<div id="eventLog" role="log" aria-live="polite" aria-label="سجل الأحداث" data-aria-ar="سجل الأحداث" data-aria-en="Event log"></div>
+</section>
+<section id="m1"><h2><span class="n">1</span><span data-ar="المجال الكهربائي والهندسة: متحد المحور / كرة-مستوى / صفيحتان متوازيتان" data-en="Electric field &amp; geometry: coaxial / sphere-plane / parallel plate">المجال الكهربائي والهندسة: متحد المحور / كرة-مستوى / صفيحتان متوازيتان</span></h2>
+<p class="lead" data-ar="المجال الأقصى والمتوسط وعامل استغلال المجال η=Eavg/Emax وسعة متحد المحور. الفجوة في كرة-مستوى هي من سطح الكرة إلى المستوى. تقريب كرة-مستوى تعليمي موسوم: Emax≈V/r (كرة معزولة) — ليس حلاً عددياً للمجال، وقد يظهر η&gt;1 عند انهيار التقريب. جهد هذا القسم v1 يُستخدم أيضاً لجهد طبقات القسم 8." data-en="Maximum/average field, field utilization η=Eavg/Emax and coaxial capacitance. In sphere-plane, gap is sphere-surface-to-plane. Sphere-plane is a labelled educational approximation Emax≈V/r (isolated sphere) — not a numerical field solution, and η&gt;1 signals approximation breakdown. This module voltage v1 is also used for the Module 8 layer voltage.">المجال الأقصى والمتوسط وعامل استغلال المجال η=Eavg/Emax وسعة متحد المحور. الفجوة في كرة-مستوى هي من سطح الكرة إلى المستوى. تقريب كرة-مستوى تعليمي موسوم: Emax≈V/r (كرة معزولة) — ليس حلاً عددياً للمجال، وقد يظهر η&gt;1 عند انهيار التقريب. جهد هذا القسم v1 يُستخدم أيضاً لجهد طبقات القسم 8.</p>
+<div class="eq" data-ar="معادلة: متحد المحور Emax=V/(a·ln(b/a))، Eavg=V/(b−a)، η=Eavg/Emax، C′=2πε₀εr/ln(b/a) · صفيحة E=V/d، η=1 · كرة-مستوى (تقريب، فجوة سطح-مستوى) Emax≈V/r، Eavg=V/gap" data-en="Equation: Coaxial Emax=V/(a·ln(b/a)), Eavg=V/(b−a), η=Eavg/Emax, C′=2πε₀εr/ln(b/a) · Plate E=V/d, η=1 · Sphere-plane (approx., surface-to-plane gap) Emax≈V/r, Eavg=V/gap">معادلة: متحد المحور Emax=V/(a·ln(b/a))، Eavg=V/(b−a)، η=Eavg/Emax، C′=2πε₀εr/ln(b/a) · صفيحة E=V/d، η=1 · كرة-مستوى (تقريب، فجوة سطح-مستوى) Emax≈V/r، Eavg=V/gap</div>
+<div class="fields" id="f1"></div>
+<div class="res" id="r1"></div>
+<div class="note" id="w1"></div>
+<canvas class="chart" id="chart1" role="img" aria-label="المجال الكهربائي والهندسة: متحد المحور / كرة-مستوى / صفيحتان متوازيتان" data-aria-ar="المجال الكهربائي والهندسة: متحد المحور / كرة-مستوى / صفيحتان متوازيتان" data-aria-en="Electric field &amp; geometry: coaxial / sphere-plane / parallel plate"></canvas>
+</section>
+<section id="m2"><h2><span class="n">2</span><span data-ar="انهيار الغاز: منحنى باشن للهواء ومقارنة SF6 تعليمية" data-en="Gas breakdown: Paschen curve for air &amp; educational SF6 comparison">انهيار الغاز: منحنى باشن للهواء ومقارنة SF6 تعليمية</span></h2>
+<p class="lead" data-ar="جهد الانهيار من قانون باشن بثوابت هواء موسومة قابلة للتحرير (الافتراضي A=15 cm⁻¹·Torr⁻¹، B=365 V/(cm·Torr)، γ=0.01). عامل SF6 مدخل مستخدم تعليمي موسوم — ليس بيانات غاز معتمدة. الأساس ذروة/تيار مستمر. إذا كان مقام باشن ≤0 فالنموذج خارج نطاقه ويُعرض خطأ صريح ويُحظر التصدير. ضغط هذا القسم ضغط غاز الفجوة فقط، منفصل عن ضغط هواء الكورونا في القسم 6." data-en="Breakdown voltage from Paschen&#x27;s law with labelled editable air constants (defaults A=15 cm⁻¹·Torr⁻¹, B=365 V/(cm·Torr), γ=0.01). The SF6 factor is a labelled educational user input — not certified gas data. Peak/DC basis. If the Paschen denominator is ≤0 the model is outside its domain: an explicit error is shown and export is blocked. This pressure is gap-gas pressure only, separate from Module 6 corona air pressure.">جهد الانهيار من قانون باشن بثوابت هواء موسومة قابلة للتحرير (الافتراضي A=15 cm⁻¹·Torr⁻¹، B=365 V/(cm·Torr)، γ=0.01). عامل SF6 مدخل مستخدم تعليمي موسوم — ليس بيانات غاز معتمدة. الأساس ذروة/تيار مستمر. إذا كان مقام باشن ≤0 فالنموذج خارج نطاقه ويُعرض خطأ صريح ويُحظر التصدير. ضغط هذا القسم ضغط غاز الفجوة فقط، منفصل عن ضغط هواء الكورونا في القسم 6.</p>
+<div class="eq" data-ar="معادلة: Vb = B·(p·d) / [ ln(A·p·d) − ln(ln(1+1/γ)) ]، صالحة فقط إذا المقام&gt;0 · Ebd=Vb/d · تقدير SF6 = عامل(مستخدم) × Vb هواء" data-en="Equation: Vb = B·(p·d) / [ ln(A·p·d) − ln(ln(1+1/γ)) ], valid only if denominator&gt;0 · Ebd=Vb/d · SF6 estimate = factor(user) × Vb_air">معادلة: Vb = B·(p·d) / [ ln(A·p·d) − ln(ln(1+1/γ)) ]، صالحة فقط إذا المقام&gt;0 · Ebd=Vb/d · تقدير SF6 = عامل(مستخدم) × Vb هواء</div>
+<div class="fields" id="f2"></div>
+<div class="res" id="r2"></div>
+<div class="note" id="w2"></div>
+<canvas class="chart" id="chart2" role="img" aria-label="انهيار الغاز: منحنى باشن للهواء ومقارنة SF6 تعليمية" data-aria-ar="انهيار الغاز: منحنى باشن للهواء ومقارنة SF6 تعليمية" data-aria-en="Gas breakdown: Paschen curve for air &amp; educational SF6 comparison"></canvas>
+</section>
+<section id="m3"><h2><span class="n">3</span><span data-ar="تنسيق العزل: BIL وهامش الحماية مقابل مستوى حماية المانعة" data-en="Insulation coordination: BIL &amp; protective margin vs arrester protective level">تنسيق العزل: BIL وهامش الحماية مقابل مستوى حماية المانعة</span></h2>
+<p class="lead" data-ar="هامش الحماية =(BIL/Up−1)×100٪ وعامل الأمان BIL/Up وجهد الصمود المطلوب لهامش هدف يحدده المستخدم. التحذير يقارن بالهامش الهدف المدخل، وBIL&lt;Up تنبيه صريح. تعليمي — ليس تنسيق عزل وفق IEC 60071. قيمة BIL هنا تُستخدم أيضاً لخلوص القسم 5." data-en="Protective margin =(BIL/Up−1)×100%, safety factor BIL/Up, and required withstand for the user target margin. The warning compares against your entered target margin, and BIL&lt;Up is an explicit alert. Educational — not IEC 60071 insulation coordination. This BIL is also used for the Module 5 clearance.">هامش الحماية =(BIL/Up−1)×100٪ وعامل الأمان BIL/Up وجهد الصمود المطلوب لهامش هدف يحدده المستخدم. التحذير يقارن بالهامش الهدف المدخل، وBIL&lt;Up تنبيه صريح. تعليمي — ليس تنسيق عزل وفق IEC 60071. قيمة BIL هنا تُستخدم أيضاً لخلوص القسم 5.</p>
+<div class="eq" data-ar="معادلة: هامش٪=(BIL/Up−1)·100 · SF=BIL/Up · BIL مطلوب=Up·(1+هامش هدف/100) · فائض=BIL−Up" data-en="Equation: Margin%=(BIL/Up−1)·100 · SF=BIL/Up · BIL_required=Up·(1+margin_target/100) · Headroom=BIL−Up">معادلة: هامش٪=(BIL/Up−1)·100 · SF=BIL/Up · BIL مطلوب=Up·(1+هامش هدف/100) · فائض=BIL−Up</div>
+<div class="fields" id="f3"></div>
+<div class="res" id="r3"></div>
+<div class="note" id="w3"></div>
+<canvas class="chart" id="chart3" role="img" aria-label="تنسيق العزل: BIL وهامش الحماية مقابل مستوى حماية المانعة" data-aria-ar="تنسيق العزل: BIL وهامش الحماية مقابل مستوى حماية المانعة" data-aria-en="Insulation coordination: BIL &amp; protective margin vs arrester protective level"></canvas>
+</section>
+<section id="m4"><h2><span class="n">4</span><span data-ar="مانعة الصواعق: اختيار MCOV من جهد النظام وعامل التأريض" data-en="Surge arrester: MCOV selection from system voltage &amp; earthing factor">مانعة الصواعق: اختيار MCOV من جهد النظام وعامل التأريض</span></h2>
+<p class="lead" data-ar="جهد طور-أرض مستمر، وجهد مؤقت TOV بعامل تأريض مدخل، وهامش MCOV (kV RMS)، وتيار تفريغ مبسّط موسوم I≈max(0,Uin−Up)/Z وطاقة مستطيلة تقريبية. إذا كان Uin&lt;Up فالمانعة لا توصّل في هذا النموذج. تقريباً Uc/Ur≈0.8 تعليمياً لمطابقة MCOV مع Ur. تعليمي — ليس اختيار مانعة معتمداً. جهد النظام Us هنا يقود تشغيل كورونا القسم 6 وجهد اختبار القسم 9، وUph يقارن بانهيار القسم 8." data-en="Continuous phase-earth voltage, temporary overvoltage from a user earthing factor, MCOV margin (MCOV in kV RMS), and labelled simplified discharge current I≈max(0,Uin−Up)/Z with rectangular energy estimate. If Uin&lt;Up the arrester would not conduct in this model. Educationally Uc/Ur≈0.8 reconciles MCOV with Ur. Educational — not certified arrester selection. System voltage Us here drives Module 6 corona operating voltage and Module 9 test voltage; Uph is the Module 8 breakdown comparison.">جهد طور-أرض مستمر، وجهد مؤقت TOV بعامل تأريض مدخل، وهامش MCOV (kV RMS)، وتيار تفريغ مبسّط موسوم I≈max(0,Uin−Up)/Z وطاقة مستطيلة تقريبية. إذا كان Uin&lt;Up فالمانعة لا توصّل في هذا النموذج. تقريباً Uc/Ur≈0.8 تعليمياً لمطابقة MCOV مع Ur. تعليمي — ليس اختيار مانعة معتمداً. جهد النظام Us هنا يقود تشغيل كورونا القسم 6 وجهد اختبار القسم 9، وUph يقارن بانهيار القسم 8.</p>
+<div class="eq" data-ar="معادلة: Uph=Us/√3 · TOV=ke·Uph · Ur أدنى≈TOV/عامل TOV · I≈max(0,Uin−Up)/Zsurge · W≈Up·I·t (مستطيلة، مبسّطة) · Uc/Ur≈0.8 تعليمياً" data-en="Equation: Uph=Us/√3 · TOV=ke·Uph · Ur_min≈TOV/TOV-factor · I≈max(0,Uin−Up)/Zsurge · W≈Up·I·t (rectangular, simplified) · Uc/Ur≈0.8 educationally">معادلة: Uph=Us/√3 · TOV=ke·Uph · Ur أدنى≈TOV/عامل TOV · I≈max(0,Uin−Up)/Zsurge · W≈Up·I·t (مستطيلة، مبسّطة) · Uc/Ur≈0.8 تعليمياً</div>
+<div class="fields" id="f4"></div>
+<div class="res" id="r4"></div>
+<div class="note" id="w4"></div>
+<canvas class="chart" id="chart4" role="img" aria-label="مانعة الصواعق: اختيار MCOV من جهد النظام وعامل التأريض" data-aria-ar="مانعة الصواعق: اختيار MCOV من جهد النظام وعامل التأريض" data-aria-en="Surge arrester: MCOV selection from system voltage &amp; earthing factor"></canvas>
+</section>
+<section id="m5"><h2><span class="n">5</span><span data-ar="الزحف والخلوص: مسافة زحف من صنف التلوث وخلوص مبسّط موسوم" data-en="Creepage &amp; clearances: creepage from pollution class &amp; labelled simplified clearance">الزحف والخلوص: مسافة زحف من صنف التلوث وخلوص مبسّط موسوم</span></h2>
+<p class="lead" data-ar="الزحف المطلوب =(Um/√3)×زحف نوعي، حيث Um خط-خط RMS والجدول بوحدة mm/kV طور-أرض (أساس USCD مبسّط، ليس تصميم IEC 60815) وقابل للتحرير بأصناف تلوث تعليمية. الخلوص تقدير مبسّط موسوم ≈BIL القسم 3 ÷ شدة مجال تصميمية مدخلة — ليس جدول خلوص معتمداً." data-en="Required creepage =(Um/√3)×specific creepage, where Um is line-line RMS and the editable table is in mm/kV phase-earth (USCD-style simplified basis, not IEC 60815 design) with educational pollution classes. Clearance is a labelled simplified estimate ≈ Module 3 BIL ÷ user design field — not a certified clearance table.">الزحف المطلوب =(Um/√3)×زحف نوعي، حيث Um خط-خط RMS والجدول بوحدة mm/kV طور-أرض (أساس USCD مبسّط، ليس تصميم IEC 60815) وقابل للتحرير بأصناف تلوث تعليمية. الخلوص تقدير مبسّط موسوم ≈BIL القسم 3 ÷ شدة مجال تصميمية مدخلة — ليس جدول خلوص معتمداً.</p>
+<div class="eq" data-ar="معادلة: زحف مطلوب = (Um/√3) × زحف نوعي [mm/kV طور-أرض، أساس USCD مبسّط، ليس تصميم IEC 60815] · خلوص ≈ BIL(قسم3) / E تصميمية(مستخدم)" data-en="Equation: Creepage_req = (Um/√3) × specific creepage [mm/kV phase-earth, USCD-style simplified, not IEC 60815 design] · Clearance ≈ BIL(Module 3) / E_design(user)">معادلة: زحف مطلوب = (Um/√3) × زحف نوعي [mm/kV طور-أرض، أساس USCD مبسّط، ليس تصميم IEC 60815] · خلوص ≈ BIL(قسم3) / E تصميمية(مستخدم)</div>
+<div class="fields" id="f5"></div>
+<div class="res" id="r5"></div>
+<div class="note" id="w5"></div>
+<canvas class="chart" id="chart5" role="img" aria-label="الزحف والخلوص: مسافة زحف من صنف التلوث وخلوص مبسّط موسوم" data-aria-ar="الزحف والخلوص: مسافة زحف من صنف التلوث وخلوص مبسّط موسوم" data-aria-en="Creepage &amp; clearances: creepage from pollution class &amp; labelled simplified clearance"></canvas>
+</section>
+<section id="m6"><h2><span class="n">6</span><span data-ar="الكورونا: قانون بيك لبدء الكورونا وفقد مبسّط موسوم" data-en="Corona: Peek&#x27;s law onset &amp; labelled simplified corona loss">الكورونا: قانون بيك لبدء الكورونا وفقد مبسّط موسوم</span></h2>
+<p class="lead" data-ar="تدرج بدء الكورونا ببيك مع عامل كثافة هواء من ضغط جوي خاص بهذا القسم وحرارة، وعامل سطح، وجهد بدء طوري، وفقد كورونا تجريبي مبسّط موسوم للطقس الجيد فقط (صفر دون جهد البدء). D هنا تباعد سلكين تقريبي (two-wire spacing approx). جهد التشغيل الطوري من Us القسم 4، والتردد هنا يُستخدم أيضاً في فقد القسم 7. تعليمي لموصل أملس مفرد." data-en="Peek corona-onset gradient with air-density factor from this module&#x27;s own atmospheric pressure and temperature, surface factor, phase onset voltage, and labelled simplified empirical corona loss for fair weather only (zero below onset). D here is an approximate two-wire spacing. Operating phase voltage comes from Module 4 Us, and frequency here is also used in Module 7 loss. Educational, single smooth conductor.">تدرج بدء الكورونا ببيك مع عامل كثافة هواء من ضغط جوي خاص بهذا القسم وحرارة، وعامل سطح، وجهد بدء طوري، وفقد كورونا تجريبي مبسّط موسوم للطقس الجيد فقط (صفر دون جهد البدء). D هنا تباعد سلكين تقريبي (two-wire spacing approx). جهد التشغيل الطوري من Us القسم 4، والتردد هنا يُستخدم أيضاً في فقد القسم 7. تعليمي لموصل أملس مفرد.</p>
+<div class="eq" data-ar="معادلة: g0=31·δ·m·(1+0.308/√(δ·r)) kV/cm ذروة · Vc,peak=g0·r·ln(D/r)، D تباعد سلكين تقريبي · δ=(P_atm/101.325)·(298.15/(T+273.15)) · فقد≈241e-5·((f+25)/δ)·√(r/D)·(Vop−Vc,rms)² kW/km/طور فوق البدء فقط (بيك مبسّط، طقس جيد)" data-en="Equation: g0=31·δ·m·(1+0.308/√(δ·r)) kV/cm peak · Vc,peak=g0·r·ln(D/r), D≈two-wire spacing · δ=(P_atm/101.325)·(298.15/(T+273.15)) · Loss≈241e-5·((f+25)/δ)·√(r/D)·(Vop−Vc,rms)² kW/km/phase above onset only (simplified Peek, fair weather)">معادلة: g0=31·δ·m·(1+0.308/√(δ·r)) kV/cm ذروة · Vc,peak=g0·r·ln(D/r)، D تباعد سلكين تقريبي · δ=(P_atm/101.325)·(298.15/(T+273.15)) · فقد≈241e-5·((f+25)/δ)·√(r/D)·(Vop−Vc,rms)² kW/km/طور فوق البدء فقط (بيك مبسّط، طقس جيد)</div>
+<div class="fields" id="f6"></div>
+<div class="res" id="r6"></div>
+<div class="note" id="w6"></div>
+<canvas class="chart" id="chart6" role="img" aria-label="الكورونا: قانون بيك لبدء الكورونا وفقد مبسّط موسوم" data-aria-ar="الكورونا: قانون بيك لبدء الكورونا وفقد مبسّط موسوم" data-aria-en="Corona: Peek&#x27;s law onset &amp; labelled simplified corona loss"></canvas>
+</section>
+<section id="m7"><h2><span class="n">7</span><span data-ar="التفريغ الجزئي وتشخيص العازل: شحنة ظاهرية وtan δ وفقد عازل" data-en="Partial discharge &amp; dielectric diagnostics: apparent charge, tan δ, dielectric loss">التفريغ الجزئي وتشخيص العازل: شحنة ظاهرية وtan δ وفقد عازل</span></h2>
+<p class="lead" data-ar="فقد عازل P=ωCV²tanδ وتيار سعوي وتيار تفريغ جزئي متوسط من الشحنة الظاهرية ومعدل النبضات وطاقة نبضة تقريبية موسومة على أساس ذروة الجهد W≈q·√2·Vrms. التردد من القسم 6. تشخيص تعليمي غير معاير — ليس قياساً وفق IEC 60270." data-en="Dielectric loss P=ωCV²tanδ, capacitive current, mean PD current from apparent charge and pulse rate, and labelled approximate pulse energy on a peak-voltage basis W≈q·√2·Vrms. Frequency comes from Module 6. Educational uncalibrated diagnostics — not IEC 60270 calibrated measurement.">فقد عازل P=ωCV²tanδ وتيار سعوي وتيار تفريغ جزئي متوسط من الشحنة الظاهرية ومعدل النبضات وطاقة نبضة تقريبية موسومة على أساس ذروة الجهد W≈q·√2·Vrms. التردد من القسم 6. تشخيص تعليمي غير معاير — ليس قياساً وفق IEC 60270.</p>
+<div class="eq" data-ar="معادلة: P=ω·C·V²·tanδ · I=ω·C·V · I_PD=q·n · W نبضة≈q·√2·Vrms (أساس ذروة، تقريبي موسوم) · التردد من قسم 6" data-en="Equation: P=ω·C·V²·tanδ · I=ω·C·V · I_PD=q·n · W_pulse≈q·√2·Vrms (peak basis, labelled approx.) · frequency from Module 6">معادلة: P=ω·C·V²·tanδ · I=ω·C·V · I_PD=q·n · W نبضة≈q·√2·Vrms (أساس ذروة، تقريبي موسوم) · التردد من قسم 6</div>
+<div class="fields" id="f7"></div>
+<div class="res" id="r7"></div>
+<div class="note" id="w7"></div>
+<canvas class="chart" id="chart7" role="img" aria-label="التفريغ الجزئي وتشخيص العازل: شحنة ظاهرية وtan δ وفقد عازل" data-aria-ar="التفريغ الجزئي وتشخيص العازل: شحنة ظاهرية وtan δ وفقد عازل" data-aria-en="Partial discharge &amp; dielectric diagnostics: apparent charge, tan δ, dielectric loss"></canvas>
+</section>
+<section id="m8"><h2><span class="n">8</span><span data-ar="العزل الصلب/السائل: قوة عازلة وانهيار مقابل السمك وتدرج مجال بطبقات" data-en="Solid/liquid insulation: dielectric strength, breakdown vs thickness, layered field grading">العزل الصلب/السائل: قوة عازلة وانهيار مقابل السمك وتدرج مجال بطبقات</span></h2>
+<p class="lead" data-ar="جهد انهيار من قوة عازلة مدخلة بأساس مكافئ RMS، وقانون قوة شبيه بويبول موسوم Ebd(d)=E0(d0/d)ⁿ، ومجالا طبقتين متسلسلتين باستمرارية D لجهد v1 من القسم 1، وهامش الانهيار مقابل Uph من القسم 4. تدرج الطبقات افتراض سعوي AC؛ في DC التوزيع مقاومي. تعليمي — ليس تصميم عزل." data-en="Breakdown voltage from user dielectric strength on an RMS-equivalent basis, labelled Weibull-like power law Ebd(d)=E0(d0/d)ⁿ, and two series layers by D-continuity at Module 1 voltage v1, with breakdown margin versus Module 4 Uph. Layer grading assumes AC capacitive division; DC grading is resistive. Educational — not insulation design.">جهد انهيار من قوة عازلة مدخلة بأساس مكافئ RMS، وقانون قوة شبيه بويبول موسوم Ebd(d)=E0(d0/d)ⁿ، ومجالا طبقتين متسلسلتين باستمرارية D لجهد v1 من القسم 1، وهامش الانهيار مقابل Uph من القسم 4. تدرج الطبقات افتراض سعوي AC؛ في DC التوزيع مقاومي. تعليمي — ليس تصميم عزل.</p>
+<div class="eq" data-ar="معادلة: Vbd=Ebd·d (Ebd مكافئ RMS) · Ebd(d)=E0·(d0/d)ⁿ (موسوم) · E1=v1(قسم1)/(d1+d2·εr1/εr2)، E2=E1·εr1/εr2 (تدرج سعوي AC؛ DC مقاومي)" data-en="Equation: Vbd=Ebd·d (Ebd RMS-equivalent) · Ebd(d)=E0·(d0/d)ⁿ (labelled) · E1=v1(Module 1)/(d1+d2·εr1/εr2), E2=E1·εr1/εr2 (AC capacitive grading; DC resistive)">معادلة: Vbd=Ebd·d (Ebd مكافئ RMS) · Ebd(d)=E0·(d0/d)ⁿ (موسوم) · E1=v1(قسم1)/(d1+d2·εr1/εr2)، E2=E1·εr1/εr2 (تدرج سعوي AC؛ DC مقاومي)</div>
+<div class="fields" id="f8"></div>
+<div class="res" id="r8"></div>
+<div class="note" id="w8"></div>
+<canvas class="chart" id="chart8" role="img" aria-label="العزل الصلب/السائل: قوة عازلة وانهيار مقابل السمك وتدرج مجال بطبقات" data-aria-ar="العزل الصلب/السائل: قوة عازلة وانهيار مقابل السمك وتدرج مجال بطبقات" data-aria-en="Solid/liquid insulation: dielectric strength, breakdown vs thickness, layered field grading"></canvas>
+</section>
+<section id="m9"><h2><span class="n">9</span><span data-ar="الاختبار: مستويات جهد اختبار تعليمية ومقسم جهد وطاقة مخزنة" data-en="Testing: educational test-voltage levels, voltage divider &amp; stored energy">الاختبار: مستويات جهد اختبار تعليمية ومقسم جهد وطاقة مخزنة</span></h2>
+<p class="lead" data-ar="جهد اختبار AC تعليمي كمضاعف مدخل لجهد طور-أرض من Us القسم 4، ونسبة مقسم سعوي وخرجه، وطاقة مخزنة ½CV² عند الذروة مع تحذير سلامة متناسب. خرج مقسم فوق 50 V يُعلَّم. تعليمي — ليس إجراء اختبار." data-en="Educational AC test voltage as a user multiple of phase-earth voltage from Module 4 Us, capacitive divider ratio and output, and stored energy ½CV² at peak with a scaled safety warning. Divider output above 50 V is flagged. Educational — not a test procedure.">جهد اختبار AC تعليمي كمضاعف مدخل لجهد طور-أرض من Us القسم 4، ونسبة مقسم سعوي وخرجه، وطاقة مخزنة ½CV² عند الذروة مع تحذير سلامة متناسب. خرج مقسم فوق 50 V يُعلَّم. تعليمي — ليس إجراء اختبار.</p>
+<div class="eq" data-ar="معادلة: Utest=k·Us(قسم4)/√3 · نسبة مقسم=(C1+C2)/C1 · W=½·C·(√2·Utest)² · خرج&gt;50V يُعلَّم" data-en="Equation: Utest=k·Us(Module 4)/√3 · Divider ratio=(C1+C2)/C1 · W=½·C·(√2·Utest)² · output&gt;50V flagged">معادلة: Utest=k·Us(قسم4)/√3 · نسبة مقسم=(C1+C2)/C1 · W=½·C·(√2·Utest)² · خرج&gt;50V يُعلَّم</div>
+<div class="fields" id="f9"></div>
+<div class="res" id="r9"></div>
+<div class="note" id="w9"></div>
+<canvas class="chart" id="chart9" role="img" aria-label="الاختبار: مستويات جهد اختبار تعليمية ومقسم جهد وطاقة مخزنة" data-aria-ar="الاختبار: مستويات جهد اختبار تعليمية ومقسم جهد وطاقة مخزنة" data-aria-en="Testing: educational test-voltage levels, voltage divider &amp; stored energy"></canvas>
+</section>
+<section id="m10"><h2><span class="n">10</span><span data-ar="تحليل CSV صارم: سجلات قياس تفريغ جزئي وtan δ" data-en="Strict CSV analysis: partial-discharge / tan-delta measurement records">تحليل CSV صارم: سجلات قياس تفريغ جزئي وtan δ</span></h2>
+<p class="lead" data-ar="الترويسة الدقيقة date,voltage_kv,pd_pc,tan_delta_pct,capacitance_pf — تُرفض الصفوف السيئة مع السبب، بلا تطبيع صامت أبداً: حقول رقمية عشرية صارمة بلا فراغات حولها أو داخلها، بلا + أو hex أو نقطة عارية، وحد 10,000 سجل. اختلاف الترويسة يرفض التحليل كله. العيّنة المدمجة اصطناعية SYNTHETIC وموسومة. إحصاءات وانحدار تفريغ جزئي مقابل الجهد وتصدير من لوحة التحكم." data-en="Exact header date,voltage_kv,pd_pc,tan_delta_pct,capacitance_pf — bad rows are rejected with reasons, never silently normalised: strict decimal numeric fields with no spaces around or inside them, no leading +, hex or bare dot, and a 10,000-record cap. A header mismatch refuses the whole analysis. The built-in sample is SYNTHETIC and labelled. Statistics, PD-vs-voltage regression, export from the dashboard.">الترويسة الدقيقة date,voltage_kv,pd_pc,tan_delta_pct,capacitance_pf — تُرفض الصفوف السيئة مع السبب، بلا تطبيع صامت أبداً: حقول رقمية عشرية صارمة بلا فراغات حولها أو داخلها، بلا + أو hex أو نقطة عارية، وحد 10,000 سجل. اختلاف الترويسة يرفض التحليل كله. العيّنة المدمجة اصطناعية SYNTHETIC وموسومة. إحصاءات وانحدار تفريغ جزئي مقابل الجهد وتصدير من لوحة التحكم.</p>
+<div class="eq" data-ar="معادلة/صيغة: date,voltage_kv,pd_pc,tan_delta_pct,capacitance_pf · PD = a + b·V (أقل مربعات) · R² · حد 10,000 سجل، حقول عشرية صارمة بلا فراغات" data-en="Format/equation: date,voltage_kv,pd_pc,tan_delta_pct,capacitance_pf · PD = a + b·V (least squares) · R² · 10,000-record cap, strict decimal fields, no spaces">معادلة/صيغة: date,voltage_kv,pd_pc,tan_delta_pct,capacitance_pf · PD = a + b·V (أقل مربعات) · R² · حد 10,000 سجل، حقول عشرية صارمة بلا فراغات</div>
+<div class="fields" id="f10"></div>
+<div class="btnrow"><button class="btn" id="csvAnalyze" type="button" data-ar="حلّل CSV" data-en="Analyse CSV">حلّل CSV</button>
+<button class="btn ghost" id="csvSample" type="button" data-ar="استعد العيّنة الاصطناعية SYNTHETIC" data-en="Restore SYNTHETIC sample">استعد العيّنة الاصطناعية SYNTHETIC</button>
+<button class="btn ghost" id="csvUploadBtn" type="button" data-ar="ارفع ملف CSV" data-en="Upload CSV file">ارفع ملف CSV</button>
+<input id="csvFile" type="file" accept=".csv,text/csv" hidden></div>
+<label class="csvlab" for="csvText" data-ar="نص CSV (الترويسة الدقيقة مطلوبة، بلا مسافات حول الحقول)" data-en="CSV text (exact header required, no spaces around fields)">نص CSV (الترويسة الدقيقة مطلوبة، بلا مسافات حول الحقول)</label>
+<textarea id="csvText" aria-label="CSV" spellcheck="false"></textarea>
+<div class="res" id="r10"></div>
+<div class="note" id="w10" role="status" aria-live="polite"></div>
+<div class="tblwrap"><table id="csvTable"></table></div>
+<canvas class="chart" id="chart10" role="img" aria-label="رسم التفريغ الجزئي مقابل الجهد وخط الانحدار" data-aria-ar="رسم التفريغ الجزئي مقابل الجهد وخط الانحدار" data-aria-en="PD vs voltage scatter and regression line chart"></canvas>
+</section><section id="refs"><h2><span class="n">§</span><span data-ar="معادلات ومراجع وحدود نموذج" data-en="Equations, references &amp; model limits">معادلات ومراجع وحدود نموذج</span></h2>
+<p class="lead" data-ar="مراجع تعليمية: Kuffel, Zaengl &amp; Kuffel, High Voltage Engineering: Fundamentals؛ Naidu &amp; Kamaraju, High Voltage Engineering؛ Peek (1929) لبدء الكورونا؛ Paschen (1889) لانهيار الغاز؛ IEC 60071 (تنسيق العزل)، IEC 60815 (الزحف)، IEC 60270 (قياس التفريغ الجزئي)، IEC 60099 (مانعات الصواعق) — مذكورة كمراجع تعليمية فقط، وهذا المختبر لا يطبّقها كتصميم ولا يمنح اعتماداً. كل نموذج مبسّط/تجريبي موسوم في قسمه وباللغتين، والبيانات الاصطناعية موسومة SYNTHETIC. التفاصيل في docs/MODEL_NOTES.md داخل المستودع." data-en="Educational references: Kuffel, Zaengl &amp; Kuffel, High Voltage Engineering: Fundamentals; Naidu &amp; Kamaraju, High Voltage Engineering; Peek (1929) for corona onset; Paschen (1889) for gas breakdown; IEC 60071 (insulation coordination), IEC 60815 (creepage), IEC 60270 (PD measurement), IEC 60099 (surge arresters) — cited as educational references only; this lab does not implement them as design and grants no certification. Every simplified/empirical model is labelled in its module in both languages, and synthetic data is labelled SYNTHETIC. Details in docs/MODEL_NOTES.md in the repository.">مراجع تعليمية: Kuffel, Zaengl &amp; Kuffel, High Voltage Engineering: Fundamentals؛ Naidu &amp; Kamaraju, High Voltage Engineering؛ Peek (1929) لبدء الكورونا؛ Paschen (1889) لانهيار الغاز؛ IEC 60071 (تنسيق العزل)، IEC 60815 (الزحف)، IEC 60270 (قياس التفريغ الجزئي)، IEC 60099 (مانعات الصواعق) — مذكورة كمراجع تعليمية فقط، وهذا المختبر لا يطبّقها كتصميم ولا يمنح اعتماداً. كل نموذج مبسّط/تجريبي موسوم في قسمه وباللغتين، والبيانات الاصطناعية موسومة SYNTHETIC. التفاصيل في docs/MODEL_NOTES.md داخل المستودع.</p>
+<p class="lead" data-ar="حدود عامة: لا حل مجال عددي (FEM)، لا محاكاة انهيار/قوس، لا تصميم عزل أو مانعة أو خلوص، لا تعليمات بناء معدات جهد عالٍ. القيم الافتراضية أمثلة تعليمية لنظام 132 kV تقريبياً وليست مواصفة معدات حقيقية." data-en="General limits: no numerical field solution (FEM), no breakdown/arc simulation, no insulation/arrester/clearance design, no HV equipment construction instructions. Defaults are educational examples around a 132 kV system, not a real equipment specification.">حدود عامة: لا حل مجال عددي (FEM)، لا محاكاة انهيار/قوس، لا تصميم عزل أو مانعة أو خلوص، لا تعليمات بناء معدات جهد عالٍ. القيم الافتراضية أمثلة تعليمية لنظام 132 kV تقريبياً وليست مواصفة معدات حقيقية.</p>
+</section>
+</main>
+<footer>
+<p><strong>MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</strong> · LAB 73</p>
+<p data-ar="المطور مرتضى / Developer Mortada — Developer: MURTAZA" data-en="المطور مرتضى / Developer Mortada — Developer: MURTAZA">المطور مرتضى / Developer Mortada — Developer: MURTAZA</p>
+<p><a href="https://instagram.com/hd34" target="_blank" rel="noopener">@hd34</a> ·
+<a href="tel:+17633422732"><bdi dir="ltr">+17633422732</bdi></a> ·
+<a href="tel:+447576061496"><bdi dir="ltr">+447576061496</bdi></a></p>
+<p><a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة" data-en="Unified platform">المنصة الموحدة</a> ·
+<a href="https://murtaza-omr.github.io/" data-ar="منصة المطور مرتضى" data-en="Mortada Platform">منصة المطور مرتضى</a></p>
+<p data-ar="تعليمي فقط — نماذج مبسّطة موسومة، ليس تصميم عزل ولا تعليمات بناء معدات جهد عالٍ." data-en="Educational only — labelled simplified models, not insulation design or HV construction instructions.">تعليمي فقط — نماذج مبسّطة موسومة، ليس تصميم عزل ولا تعليمات بناء معدات جهد عالٍ.</p>
+</footer>
+</div>
+
+<button id="sabBtn" type="button" aria-label="افتح صابونة AI" aria-expanded="false" aria-controls="sabPanel"><span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span></button>
+<div id="sabPanel" role="dialog" aria-label="صابونة AI" data-aria-ar="صابونة AI" data-aria-en="Sabouna AI">
+<div class="sab-head"><span data-ar="صابونة AI" data-en="Sabouna AI">صابونة AI</span><button id="sabClose" type="button" aria-label="أغلق صابونة AI" data-aria-ar="أغلق صابونة AI" data-aria-en="Close Sabouna AI">×</button></div>
+<div id="sabMsgs" aria-live="polite"></div>
+<div class="quick" id="sabQuick"></div>
+<div class="sab-in"><input id="sabInput" type="text" autocomplete="off" aria-label="اسأل صابونة AI"><button class="btn" id="sabSend" type="button" data-ar="أرسل" data-en="Send">أرسل</button></div>
+</div>
+<script>
+"use strict";
+/*PURE-START*/
+var EPS0=8.8541878128e-12;
+function fin(x){return typeof x==="number"&&isFinite(x);}
+function paschenVb(pKpa,dCm,A,B,gamma){
+  var pTorr=pKpa*7.50061683, pd=pTorr*dCm;
+  if(!(pd>0)||!(A>0)||!(B>0)||!(gamma>0))return null;
+  var den=Math.log(A*pd)-Math.log(Math.log(1+1/gamma));
+  if(!(den>0))return null;
+  return B*pd/den/1000; /* kV */
+}
+function linReg(xs,ys){
+  var n=xs.length; if(n<2)return null;
+  var mx=0,my=0,i; for(i=0;i<n;i++){mx+=xs[i];my+=ys[i];} mx/=n;my/=n;
+  var sxy=0,sxx=0,syy=0;
+  for(i=0;i<n;i++){var dx=xs[i]-mx,dy=ys[i]-my;sxy+=dx*dy;sxx+=dx*dx;syy+=dy*dy;}
+  if(!(sxx>0))return null;
+  var slope=sxy/sxx, intercept=my-slope*mx;
+  var r2=syy>0?Math.min(1,Math.max(0,(sxy*sxy)/(sxx*syy))):null; /* clamp float epsilon to [0,1] */
+  return{slope:slope,intercept:intercept,r2:r2};
+}
+function mean(a){if(!a.length)return null;var s=0;for(var i=0;i<a.length;i++)s+=a[i];return s/a.length;}
+function parseCsv(text){
+  var rawText=String(text===null||text===undefined?"":text);
+  if(rawText.charCodeAt(0)===0xFEFF)rawText=rawText.slice(1); /* BOM only */
+  var lines=rawText.replace(/\r\n/g,"\n").replace(/\r/g,"\n").split("\n");
+  var rows=[],rejected=[],headerOk=false,seenHeader=false,duplicates=[],seenDates={},dataLines=0;
+  var expected="date,voltage_kv,pd_pc,tan_delta_pct,capacitance_pf";
+  var numRe=/^-?\d+(\.\d+)?([eE]-?\d+)?$/; /* strict decimal: no +, hex, bare dot, spaces */
+  var cols=["voltage_kv","pd_pc","tan_delta_pct","capacitance_pf"];
+  var ranges=[[0,2000,true],[0,1e7,false],[0,100,false],[0,1e7,true]]; /* lo,hi,loExclusive */
+  for(var li=0;li<lines.length;li++){
+    var raw=lines[li]; if(raw==="")continue; /* truly empty line only; padded lines are data and fail strict checks */
+    if(!seenHeader){seenHeader=true;
+      if(raw===expected){headerOk=true;continue;}
+      rejected.push({line:li+1,reason:"header",text:raw});
+      return{headerOk:false,rows:[],rejected:rejected,duplicates:[],empty:false,tooMany:false,headerSeen:true,refused:true};}
+    dataLines++;
+    if(dataLines>10000){
+      return{headerOk:true,rows:[],rejected:rejected,duplicates:duplicates,empty:false,tooMany:true,headerSeen:true,refused:true};}
+    var parts=raw.split(",");
+    if(parts.length!==5){rejected.push({line:li+1,reason:"columns",text:raw});continue;}
+    var date=parts[0],bad=null,vals=[0,0,0,0];
+    for(var ci=0;ci<4&&!bad;ci++){
+      var f=parts[ci+1];
+      if(f==="")bad="empty:"+cols[ci];
+      else if(!numRe.test(f))bad="format:"+cols[ci];
+      else{vals[ci]=Number(f);
+        if(!fin(vals[ci])||vals[ci]>ranges[ci][1]||(ranges[ci][2]?vals[ci]<=ranges[ci][0]:vals[ci]<ranges[ci][0]))
+          bad=cols[ci];}
+    }
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+    var dateOk=false;
+    if(m){var y=+m[1],mo=+m[2],da=+m[3];var dt=new Date(Date.UTC(y,mo-1,da));
+      dateOk=dt.getUTCFullYear()===y&&dt.getUTCMonth()===mo-1&&dt.getUTCDate()===da&&y>=1900&&y<=2100;}
+    if(!dateOk){rejected.push({line:li+1,reason:"date",text:raw});continue;}
+    if(bad){rejected.push({line:li+1,reason:bad,text:raw});continue;}
+    if(seenDates[date]&&duplicates.indexOf(date)<0)duplicates.push(date);
+    seenDates[date]=true;
+    rows.push({date:date,voltage_kv:vals[0],pd_pc:vals[1],tan_delta_pct:vals[2],capacitance_pf:vals[3]});
+  }
+  return{headerOk:headerOk,rows:rows,rejected:rejected,duplicates:duplicates,
+    empty:!seenHeader,tooMany:false,headerSeen:seenHeader,refused:!headerOk};
+}
+function csvStats(rows,pdThreshold){
+  if(!rows.length)return null;
+  var vs=rows.map(function(r){return r.voltage_kv;});
+  var pds=rows.map(function(r){return r.pd_pc;});
+  var tds=rows.map(function(r){return r.tan_delta_pct;});
+  var caps=rows.map(function(r){return r.capacitance_pf;});
+  var reg=linReg(vs,pds);
+  var above=0;rows.forEach(function(r){if(r.pd_pc>pdThreshold)above++;});
+  function mx(a){var m=a[0];for(var i=1;i<a.length;i++)if(a[i]>m)m=a[i];return m;}
+  function mn(a){var m=a[0];for(var i=1;i<a.length;i++)if(a[i]<m)m=a[i];return m;}
+  return{n:rows.length,meanV:mean(vs),meanPd:mean(pds),maxPd:mx(pds),
+    minPd:mn(pds),meanTd:mean(tds),maxTd:mx(tds),
+    meanCap:mean(caps),above:above,reg:reg};
+}
+function computeAll(v,csv){
+  var e=[];
+  function need(cond,key){if(!cond)e.push(key);}
+  /* M1 field */
+  var m1={};
+  need(v.v1>0,"m1");
+  if(v.geometry==="coaxial"){need(v.a_mm>0,"a_mm");need(v.b_mm>v.a_mm,"b_mm");need(v.epsr1>=1,"epsr1");}
+  else if(v.geometry==="plate")need(v.gap_mm>0,"gap_mm");
+  else if(v.geometry==="sphere"){need(v.r_mm>0,"r_mm");need(v.gap_mm>0,"gap_mm");}
+  else need(false,"m1");
+  if(v.geometry==="coaxial"&&v.b_mm>v.a_mm&&v.a_mm>0){
+    var a=v.a_mm/10,b=v.b_mm/10; /* cm */
+    m1.emax=v.v1/(a*Math.log(b/a)); m1.eavg=v.v1/(b-a);
+    m1.capPerM=2*Math.PI*EPS0*v.epsr1/Math.log(b/a)*1e12; /* pF/m */
+  }else if(v.geometry==="plate"&&v.gap_mm>0){
+    m1.emax=v.v1/(v.gap_mm/10); m1.eavg=m1.emax; m1.capPerM=null;
+  }else if(v.geometry==="sphere"&&v.r_mm>0&&v.gap_mm>0){
+    m1.emax=v.v1/(v.r_mm/10); m1.eavg=v.v1/(v.gap_mm/10); m1.capPerM=null;
+  }
+  m1.eta=(fin(m1.emax)&&fin(m1.eavg)&&m1.emax>0)?m1.eavg/m1.emax:null;
+  m1.epeak=fin(m1.emax)?m1.emax*Math.SQRT2:null;
+  /* M2 Paschen */
+  var m2={};
+  need(v.press_kpa>0&&v.gap_cm>0&&v.paschA>0&&v.paschB>0&&v.gamma>0&&v.sf6_factor>0&&v.vgap_rms>0,"m2");
+  m2.pdTorrCm0=v.press_kpa*7.50061683*v.gap_cm;
+  m2.denominator=(v.paschA>0&&m2.pdTorrCm0>0&&v.gamma>0)?
+    Math.log(v.paschA*m2.pdTorrCm0)-Math.log(Math.log(1+1/v.gamma)):null;
+  m2.paschenValid=fin(m2.denominator)&&m2.denominator>0;
+  m2.nearSingularity=m2.paschenValid&&m2.denominator<0.2;
+  m2.vbAir=paschenVb(v.press_kpa,v.gap_cm,v.paschA,v.paschB,v.gamma);
+  m2.vbSf6=fin(m2.vbAir)?m2.vbAir*v.sf6_factor:null;
+  m2.ebd=fin(m2.vbAir)&&v.gap_cm>0?m2.vbAir/v.gap_cm:null;
+  m2.pdTorrCm=v.press_kpa*7.50061683*v.gap_cm;
+  m2.vPeak=v.vgap_rms*Math.SQRT2;
+  m2.margin=(fin(m2.vbAir)&&m2.vPeak>0)?m2.vbAir/m2.vPeak:null;
+  /* Paschen minimum: pd at dVb/d(pd)=0 -> ln(A pd)=1+ln(ln(1+1/g)) */
+  var lnl=Math.log(Math.log(1+1/v.gamma));
+  m2.pdMin=(v.gamma>0&&v.paschA>0)?Math.exp(1+lnl)/v.paschA:null;
+  m2.vbMin=fin(m2.pdMin)?v.paschB*m2.pdMin/1/1000:null;
+  /* M3 coordination */
+  var m3={};
+  need(v.bil>0&&v.up>0&&v.margin_target>=0,"m3");
+  m3.marginPct=v.up>0?(v.bil/v.up-1)*100:null;
+  m3.sf=v.up>0?v.bil/v.up:null;
+  m3.bilReq=v.up*(1+v.margin_target/100);
+  m3.headroom=v.bil-v.up;
+  /* M4 arrester */
+  var m4={};
+  need(v.us>0&&v.ke>=1&&v.mcov>0&&v.tov_factor>0&&v.uin>0&&v.zsurge>0&&v.t_us>0,"m4");
+  m4.uph=v.us/Math.sqrt(3);
+  m4.tov=v.ke*m4.uph;
+  m4.mcovMargin=m4.uph>0?(v.mcov/m4.uph-1)*100:null;
+  m4.urMin=v.tov_factor>0?m4.tov/v.tov_factor:null;
+  m4.ucUr=(fin(m4.urMin)&&m4.urMin>0)?v.mcov/m4.urMin:null;
+  m4.idis=v.zsurge>0?Math.max(0,(v.uin-v.up))/v.zsurge:null; /* kA: kV/ohm */
+  m4.energy=(fin(m4.idis))?v.up*m4.idis*v.t_us/1000:null; /* kV*kA*us = J*? kV*kA=MW, *us = J; /1000 -> kJ */
+  /* check: 280 kV *0.629 kA=176 MW; *20us=3520 J=3.52 kJ. up*idis*t_us=280*.629*20=3522 -> /1000=3.52 kJ correct */
+  /* M5 creepage */
+  var m5={};
+  var specMap={a:v.spec_a,b:v.spec_b,c:v.spec_c,d:v.spec_d,e:v.spec_e};
+  m5.spec=specMap[v.pollution];
+  need(v.um>0&&fin(m5.spec)&&m5.spec>0&&v.spec_a>0&&v.spec_b>0&&v.spec_c>0&&v.spec_d>0&&v.spec_e>0&&v.creep_provided>0&&v.e_design>0,"m5");
+  m5.umPhaseEarth=v.um/Math.sqrt(3); /* USCD-style phase-earth basis */
+  m5.creepReq=fin(m5.spec)?m5.umPhaseEarth*m5.spec:null;
+  m5.creepReqAll={a:m5.umPhaseEarth*v.spec_a,b:m5.umPhaseEarth*v.spec_b,c:m5.umPhaseEarth*v.spec_c,
+    d:m5.umPhaseEarth*v.spec_d,e:m5.umPhaseEarth*v.spec_e};
+  m5.creepMargin=(fin(m5.creepReq)&&m5.creepReq>0)?(v.creep_provided/m5.creepReq-1)*100:null;
+  m5.clearanceM=v.e_design>0?(v.bil/v.e_design)/100:null; /* cm -> m */
+  m5.creepPerKv=m5.umPhaseEarth>0?v.creep_provided/m5.umPhaseEarth:null;
+  /* M6 corona Peek */
+  var m6={};
+  need(v.spacing_cm>v.cond_r_cm,"spacing_cm");
+  need(v.cond_r_cm>0&&v.m_surface>0&&v.m_surface<=1&&v.press_atm_kpa>0&&v.temp_c>-273.15&&v.freq>0,"m6");
+  m6.delta=(v.press_atm_kpa/101.325)*(298.15/(v.temp_c+273.15));
+  m6.g0=(m6.delta>0&&v.cond_r_cm>0)?31*m6.delta*v.m_surface*(1+0.308/Math.sqrt(m6.delta*v.cond_r_cm)):null;
+  m6.vcPeak=(fin(m6.g0)&&v.spacing_cm>v.cond_r_cm)?m6.g0*v.cond_r_cm*Math.log(v.spacing_cm/v.cond_r_cm):null;
+  m6.vcRms=fin(m6.vcPeak)?m6.vcPeak/Math.SQRT2:null;
+  m6.vop=m4.uph; /* from Module 4 Us */
+  m6.margin=(fin(m6.vcRms)&&m6.vop>0)?m6.vcRms/m6.vop:null;
+  /* Peek simplified loss kW/km/phase, zero below onset */
+  if(fin(m6.vcRms)&&m6.vop>m6.vcRms&&m6.delta>0){
+    m6.loss=241e-5*((v.freq+25)/m6.delta)*Math.sqrt(v.cond_r_cm/v.spacing_cm)*Math.pow(m6.vop-m6.vcRms,2);
+  }else m6.loss=0;
+  m6.gradOp=(v.spacing_cm>v.cond_r_cm&&v.cond_r_cm>0)?(m6.vop*Math.SQRT2)/(v.cond_r_cm*Math.log(v.spacing_cm/v.cond_r_cm)):null;
+  /* M7 PD / dielectric */
+  var m7={};
+  need(v.cap_pf>0&&v.vtest7>0&&v.freq>0&&v.tand>=0&&v.q_pc>=0&&v.pulses>=0,"m7");
+  var omega=2*Math.PI*v.freq, C=v.cap_pf*1e-12, V=v.vtest7*1000;
+  m7.lossW=omega*C*V*V*v.tand;
+  m7.currentMa=omega*C*V*1000;
+  m7.reactiveVar=omega*C*V*V;
+  m7.pdCurrentNa=v.q_pc*1e-12*v.pulses*1e9;
+  m7.pulseEnergyUj=v.q_pc*1e-12*(V*Math.SQRT2)*1e6; /* peak-voltage basis q*Vpeak */
+  m7.pdPowerMw=m7.pulseEnergyUj*1e-6*v.pulses*1000;
+  m7.pdPowerW=m7.pdPowerMw/1000;
+  /* M8 solid/liquid */
+  var m8={};
+  need(v.thick_mm>0&&v.ebd>0&&v.e0>0&&v.d0_mm>0&&v.weib_n>=0&&v.d1_mm>0&&v.d2_mm>0&&v.epsr_a>=1&&v.epsr_b>=1,"m8");
+  m8.vbd=v.ebd*v.thick_mm;
+  m8.margin8=m4.uph>0?m8.vbd/m4.uph:null;
+  m8.ebdWeib=(v.thick_mm>0)?v.e0*Math.pow(v.d0_mm/v.thick_mm,v.weib_n):null;
+  m8.vbdWeib=fin(m8.ebdWeib)?m8.ebdWeib*v.thick_mm:null;
+  m8.e1=v.v1/(v.d1_mm+v.d2_mm*v.epsr_a/v.epsr_b);
+  m8.e2=m8.e1*v.epsr_a/v.epsr_b;
+  m8.vLayer1=m8.e1*v.d1_mm; m8.vLayer2=m8.e2*v.d2_mm;
+  /* M9 testing */
+  var m9={};
+  need(v.k_test>0&&v.c1_pf>0&&v.c2_nf>0&&v.ctest_nf>0,"m9");
+  m9.utest=v.k_test*v.us/Math.sqrt(3);
+  m9.utestPeak=m9.utest*Math.SQRT2;
+  m9.divRatio=(v.c1_pf+v.c2_nf*1000)/v.c1_pf;
+  m9.divOutV=m9.divRatio>0?m9.utest*1000/m9.divRatio:null;
+  m9.storedJ=0.5*(v.ctest_nf*1e-9)*Math.pow(m9.utestPeak*1000,2);
+  m9.chargeMc=(v.ctest_nf*1e-9)*(m9.utestPeak*1000)*1000;
+  var cs=(csv&&csv.headerOk&&!csv.tooMany&&!csv.empty)?csvStats(csv.rows,v.pd_threshold):null;
+  return{m1:m1,m2:m2,m3:m3,m4:m4,m5:m5,m6:m6,m7:m7,m8:m8,m9:m9,csv:cs,errors:e};
+}
+/*PURE-END*/
+</script>
+<script>
+"use strict";
+var lang="ar", lastR=null, lastCsv=null, csvSynthetic=true, csvStale=false, hist=[];
+var logEntries=[], expStatusState=null, wasInvalid=false, sabPending=false;
+var inputLogTimer=null, csvLogTimer=null;
+function $(id){return document.getElementById(id);}
+function T(ar,en){return lang==="ar"?ar:en;}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function fmt(x,d){if(x===null||x===undefined||typeof x!=="number"||!isFinite(x))return "—";
+  if(d===undefined)d=2;
+  return x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function locUnit(u){
+  if(!u)return "";
+  var map={"kV peak":["kV ذروة","kV peak"],"kV/cm peak":["kV/cm ذروة","kV/cm peak"],
+   "kV RMS":["kV RMS","kV RMS"],"kV RMS phase":["kV RMS طوري","kV RMS phase"],
+   "kV/cm RMS":["kV/cm RMS","kV/cm RMS"],"kV/mm RMS":["kV/mm RMS","kV/mm RMS"],
+   "kV/mm RMS equiv.":["kV/mm مكافئ RMS","kV/mm RMS equiv."],
+   "mm/kV phase-earth":["mm/kV طور-أرض","mm/kV phase-earth"],
+   "kW/km/phase":["kW/km/طور","kW/km/phase"],"records":["سجل","records"],
+   "kA peak":["kA ذروة","kA peak"],"mA RMS":["mA RMS","mA RMS"],"V RMS":["V RMS","V RMS"],
+   "%":["٪","%"],"% (BIL/Up−1)":["٪ (BIL/Up−1)","% (BIL/Up−1)"],
+   "% over Uph":["٪ فوق Uph","% over Uph"],"kV (= applied)":["kV (= المطبق)","kV (= applied)"]};
+  if(map[u])return T(map[u][0],map[u][1]);
+  var out=u.replace(/peak/g,T("ذروة","peak")).replace(/phase/g,T("طور","phase"));
+  return lang==="ar"?out.replace(/%/g,"٪"):out;
+}
+function fieldDef(id){for(var m=1;m<=10;m++){var f=FIELDS[m].filter(function(x){return x[0]===id;})[0];if(f)return f;}return null;}
+function fieldLabel(id){var f=fieldDef(id);return f?T(f[1],f[2]):id;}
+function fieldLabelPair(id){var f=fieldDef(id);return f?[f[1],f[2]]:[id,id];}
+/* field: [id, ar, en, unit, def, min, max, step] or select */
+var FIELDS={
+1:[["geometry","الهندسة","Geometry","", "coaxial",0,0,0,[["coaxial","متحد المحور","Coaxial"],["plate","صفيحتان متوازيتان","Parallel plate"],["sphere","كرة-مستوى (تقريب موسوم)","Sphere-plane (labelled approx.)"]]],
+["v1","الجهد المطبق (طور-أرض RMS، يُستخدم في طبقات القسم 8)","Applied voltage (phase-earth RMS, also Module 8 layers)","kV",76.21,0.01,2000,0.01],
+["a_mm","نصف قطر الموصل الداخلي a","Inner conductor radius a","mm",15,0.1,1000,0.1],
+["b_mm","نصف قطر الغلاف الخارجي b","Outer sheath radius b","mm",60,0.2,5000,0.1],
+["gap_mm","الفجوة: صفيحة-صفيحة / سطح الكرة-المستوى","Gap: plate-plate / sphere surface-to-plane","mm",45,0.1,10000,0.1],
+["r_mm","نصف قطر الكرة r","Sphere radius r","mm",25,0.1,5000,0.1],
+["epsr1","السماحية النسبية εr","Relative permittivity εr","—",2.3,1,100,0.1]],
+2:[["press_kpa","ضغط غاز الفجوة (باشن فقط)","Gap-gas pressure (Paschen only)","kPa",101.325,0.001,5000,0.001],
+["gap_cm","طول الفجوة d","Gap length d","cm",1,0.001,1000,0.01],
+["paschA","ثابت باشن A (هواء، موسوم)","Paschen A (air, labelled)","cm⁻¹·Torr⁻¹",15,0.01,1000,0.1],
+["paschB","ثابت باشن B (هواء، موسوم)","Paschen B (air, labelled)","V/(cm·Torr)",365,1,10000,1],
+["gamma","معامل التأين الثانوي γ","Secondary emission γ","—",0.01,0.000001,1,0.001],
+["sf6_factor","عامل SF6 التعليمي الموسوم","Educational SF6 factor (labelled)","×Vb_air",2.5,0.1,10,0.1],
+["vgap_rms","جهد الفجوة التشغيلي RMS","Operating gap voltage RMS","kV",20,0.01,2000,0.1]],
+3:[["bil","جهد تحمل الصاعقة BIL (ذروة، يُستخدم لخلوص القسم 5)","Lightning impulse withstand BIL (peak, also Module 5 clearance)","kV",650,1,5000,1],
+["up","مستوى حماية المانعة Up (ذروة)","Arrester protective level Up (peak)","kV",280,1,5000,1],
+["margin_target","هامش الحماية الهدف","Target protective margin","%",20,0,500,1]],
+4:[["us","جهد النظام (خط-خط RMS، يقود القسمين 6 و9)","System voltage (line-line RMS, drives Modules 6 & 9)","kV",132,0.1,2000,0.1],
+["ke","عامل التأريض ke (مدخل)","Earthing factor ke (user)","—",1.4,1,3,0.01],
+["mcov","MCOV المختار (RMS)","Selected MCOV (RMS)","kV RMS",84,0.1,2000,0.1],
+["tov_factor","عامل قدرة TOV (مدخل مبسّط)","TOV capability factor (simplified user)","—",1.15,0.1,5,0.01],
+["uin","جهد موجة واردة (ذروة؛ يُقارن بـ Up من القسم 3)","Incoming surge voltage (peak; compared with Up from Module 3)","kV",500,1,5000,1],
+["zsurge","ممانعة الموجة Z","Surge impedance Z","Ω",350,1,5000,1],
+["t_us","مدة التفريغ التقريبية","Approx. discharge duration","µs",20,0.1,10000,1]],
+5:[["um","أعلى جهد معدات Um (خط-خط RMS)","Highest equipment voltage Um (line-line RMS)","kV",145,0.1,2000,0.1],
+["pollution","صنف التلوث (تعليمي مبسّط)","Pollution class (simplified educational)","","c",0,0,0,[["a","a — خفيف جداً","a — very light"],["b","b — خفيف","b — light"],["c","c — متوسط","c — medium"],["d","d — ثقيل","d — heavy"],["e","e — ثقيل جداً","e — very heavy"]]],
+["spec_a","زحف نوعي a (قابل للتحرير)","Specific creepage a (editable)","mm/kV phase-earth",22,0.1,200,0.1],
+["spec_b","زحف نوعي b (قابل للتحرير)","Specific creepage b (editable)","mm/kV phase-earth",27.8,0.1,200,0.1],
+["spec_c","زحف نوعي c (قابل للتحرير)","Specific creepage c (editable)","mm/kV phase-earth",34.7,0.1,200,0.1],
+["spec_d","زحف نوعي d (قابل للتحرير)","Specific creepage d (editable)","mm/kV phase-earth",43.3,0.1,200,0.1],
+["spec_e","زحف نوعي e (قابل للتحرير)","Specific creepage e (editable)","mm/kV phase-earth",53.7,0.1,200,0.1],
+["creep_provided","مسافة الزحف المتوفرة","Provided creepage distance","mm",5200,1,1000000,10],
+["e_design","شدة مجال تصميمية للخلوص (مبسّطة موسومة)","Design field for clearance (simplified, labelled)","kV/cm peak",5,0.1,100,0.1]],
+6:[["cond_r_cm","نصف قطر الموصل r","Conductor radius r","cm",1.5,0.01,100,0.01],
+["spacing_cm","تباعد سلكين تقريبي D","Approx. two-wire spacing D","cm",400,1,100000,1],
+["m_surface","عامل السطح m","Surface factor m","—",0.85,0.01,1,0.01],
+["press_atm_kpa","ضغط جوي للكورونا (خاص بالقسم 6)","Corona atmospheric pressure (Module 6 own)","kPa",101.325,0.001,500,0.001],
+["temp_c","حرارة الهواء","Air temperature","°C",25,-60,80,1],
+["freq","التردد (يُستخدم أيضاً في القسم 7)","Frequency (also used in Module 7)","Hz",50,1,1000,1]],
+7:[["cap_pf","سعة جسم الاختبار C","Test-object capacitance C","pF",500,0.001,1e7,1],
+["vtest7","جهد القياس RMS","Measurement voltage RMS","kV",50,0.01,2000,0.1],
+["tand","tan δ (نسبة، لا ٪)","tan δ (ratio, not %)","—",0.005,0,10,0.0001],
+["q_pc","الشحنة الظاهرية q","Apparent charge q","pC",200,0,1e7,1],
+["pulses","معدل نبضات التفريغ","PD pulse rate","pulses/s",100,0,1e7,1]],
+8:[["thick_mm","سمك العزل d","Insulation thickness d","mm",10,0.001,10000,0.1],
+["ebd","القوة العازلة المدخلة (مكافئ RMS)","User dielectric strength (RMS-equivalent)","kV/mm RMS equiv.",20,0.01,1000,0.1],
+["e0","E0 عند d0 (قانون موسوم، مكافئ RMS)","E0 at d0 (labelled law, RMS-equivalent)","kV/mm RMS equiv.",25,0.01,1000,0.1],
+["d0_mm","السمك المرجعي d0","Reference thickness d0","mm",1,0.001,1000,0.1],
+["weib_n","أس السمك n (موسوم)","Thickness exponent n (labelled)","—",0.3,0,2,0.01],
+["d1_mm","سمك الطبقة 1","Layer 1 thickness","mm",5,0.001,10000,0.1],
+["epsr_a","εr الطبقة 1","Layer 1 εr","—",2.3,1,100,0.1],
+["d2_mm","سمك الطبقة 2","Layer 2 thickness","mm",5,0.001,10000,0.1],
+["epsr_b","εr الطبقة 2","Layer 2 εr","—",4.5,1,100,0.1]],
+9:[["k_test","مضاعف جهد الاختبار التعليمي k","Educational test-voltage multiple k","×Uph",2,0.01,20,0.01],
+["c1_pf","مكثف الجهد العالي C1","HV divider capacitor C1","pF",100,0.001,1e7,1],
+["c2_nf","مكثف الجهد المنخفض C2","LV divider capacitor C2","nF",100,0.001,1e7,1],
+["ctest_nf","سعة جسم الاختبار","Test-object capacitance","nF",2,0.0001,1e7,0.1]],
+10:[["pd_threshold","عتبة تنبيه التفريغ الجزئي","PD alert threshold","pC",500,0,1e7,10]]
+};
+var SAMPLE_CSV="date,voltage_kv,pd_pc,tan_delta_pct,capacitance_pf\n"+
+"2026-12-01,20,45,0.32,498\n2026-12-02,25,62,0.34,501\n2026-12-03,30,88,0.35,499\n"+
+"2026-12-04,35,121,0.38,502\n2026-12-05,40,164,0.41,500\n2026-12-06,45,218,0.44,503\n"+
+"2026-12-07,50,286,0.47,498\n2026-12-08,55,371,0.51,501\n2026-12-09,60,472,0.55,499\n"+
+"2026-12-10,65,589,0.60,502\n2026-12-11,70,724,0.66,500\n2026-12-12,75,881,0.72,503\n"+
+"2026-12-13,80,1056,0.79,498\n2026-12-14,85,1248,0.86,501";
+function buildFields(){
+  for(var m=1;m<=10;m++){
+    var host=$("f"+m); if(!host)continue;
+    host.innerHTML=FIELDS[m].map(function(f){
+      var lab=T(f[1],f[2])+(f[3]?' <span class="u">('+esc(locUnit(f[3]))+')</span>':"");
+      if(f[8]){
+        var opts=f[8].map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===f[4]?" selected":"")+'>'+esc(T(o[1],o[2]))+"</option>";}).join("");
+        return '<div class="f"><label for="in_'+f[0]+'">'+esc(T(f[1],f[2]))+'</label><select id="in_'+f[0]+'">'+opts+"</select></div>";
+      }
+      return '<div class="f"><label for="in_'+f[0]+'">'+lab+'</label><input id="in_'+f[0]+'" type="number" inputmode="decimal" value="'+f[4]+'" min="'+f[5]+'" max="'+f[6]+'" step="'+f[7]+'"></div>';
+    }).join("");
+  }
+  for(var m2=1;m2<=10;m2++)FIELDS[m2].forEach(function(f){
+    var el=$("in_"+f[0]); if(el)el.addEventListener("input",function(){recompute();
+      if(inputLogTimer)clearTimeout(inputLogTimer);
+      inputLogTimer=setTimeout(function(){logEvent("عُدّلت مدخلات وأُعيد الحساب من القيم الحالية","Inputs edited and recomputed from current values");},1500);});
+  });
+}
+function readValues(){
+  var v={},bad=[];
+  for(var m=1;m<=10;m++)FIELDS[m].forEach(function(f){
+    var el=$("in_"+f[0]); if(!el){bad.push(f[0]);return;}
+    if(f[8]){v[f[0]]=el.value;return;}
+    var x=Number(el.value);
+    var geomEl=$("in_geometry"), geom=geomEl?geomEl.value:"coaxial";
+    var irrelevant=(geom==="coaxial"&&["gap_mm","r_mm"].indexOf(f[0])>=0)||
+      (geom==="plate"&&["a_mm","b_mm","r_mm","epsr1"].indexOf(f[0])>=0)||
+      (geom==="sphere"&&["a_mm","b_mm","epsr1"].indexOf(f[0])>=0);
+    if(el.value===""||!isFinite(x)||(!irrelevant&&(x<f[5]||x>f[6])))bad.push(f[0]);
+    v[f[0]]=x;
+  });
+  return{v:v,bad:bad};
+}
+function renderLog(){
+  var el=$("eventLog"); if(!el)return;
+  el.innerHTML="";
+  logEntries.forEach(function(e){
+    var d=document.createElement("div");
+    var when=new Date(e.time).toLocaleString(lang==="ar"?"ar-IQ":"en-GB",
+      {year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"});
+    d.textContent=when+" — "+T(e.ar,e.en);
+    el.appendChild(d);
+  });
+}
+function logEvent(ar,en){
+  logEntries.unshift({ar:ar,en:en,time:Date.now()});
+  if(logEntries.length>12)logEntries.length=12;
+  renderLog();
+}
+function setExpStatus(ar,en){
+  expStatusState=(ar||en)?{ar:ar,en:en}:null;
+  var el=$("expStatus"); if(el)el.textContent=expStatusState?T(ar,en):"";
+}
+function cells(host,rows){
+  $(host).innerHTML=rows.map(function(r){
+    return '<div class="cell"><div class="rl">'+esc(T(r[0],r[1]))+'</div><div class="rv">'+
+      (typeof r[2]==="string"?esc(r[2]):fmt(r[2],r[4]===undefined?2:r[4]))+
+      '</div><div class="ru">'+esc(locUnit(r[3]||""))+"</div></div>";
+  }).join("");
+}
+function kpiDefs(R){return[
+ [T("مجال أقصى Emax","Max field Emax"),R.m1.emax,"kV/cm RMS",2],
+ [T("عامل استغلال المجال η","Field utilization η"),R.m1.eta,"Eavg/Emax",3],
+ [T("جهد انهيار باشن (هواء)","Paschen breakdown (air)"),R.m2.vbAir,R.m2.paschenValid?"kV peak":T("kV ذروة — خطأ نطاق باشن (المقام ≤0)","kV peak — Paschen domain error (denominator ≤0)"),2],
+ [T("تقدير SF6 التعليمي الموسوم","Educational SF6 estimate (labelled)"),R.m2.vbSf6,"kV peak",2],
+ [T("هامش الحماية","Protective margin"),R.m3.marginPct,"% (BIL/Up−1)",1],
+ [T("هامش MCOV","MCOV margin"),R.m4.mcovMargin,"% over Uph",1],
+ [T("زحف مطلوب (أساس طور-أرض USCD مبسّط)","Required creepage (phase-earth USCD-style)"),R.m5.creepReq,"mm",1],
+ [T("هامش الزحف","Creepage margin"),R.m5.creepMargin,"%",2],
+ [T("جهد بدء كورونا (بيك)","Corona onset (Peek)"),R.m6.vcRms,"kV RMS phase",1],
+ [T("نسبة بدء كورونا/تشغيل","Corona onset/operating"),R.m6.margin,"×",2],
+ [T("فقد عازل tan δ","Dielectric loss (tan δ)"),R.m7.lossW,"W",3],
+ [T("مجال الطبقة 1","Layer-1 field"),R.m8.e1,"kV/mm RMS",2],
+ [T("طاقة مخزنة عند الاختبار","Stored energy at test"),R.m9.storedJ,"J",1],
+ [T("متوسط تفريغ جزئي CSV","CSV mean PD")+(csvSynthetic?T(" — اصطناعي SYNTHETIC"," — SYNTHETIC"):""),R.csv?R.csv.meanPd:null,"pC",1]
+];}
+function renderKpis(R){
+  $("kpiGrid").innerHTML=kpiDefs(R).map(function(d){
+    return '<div class="kpi"><div class="kl">'+esc(d[0])+'</div><div class="kv">'+fmt(d[1],d[3])+
+      '</div><div class="ku">'+esc(locUnit(d[2]))+"</div></div>";}).join("");
+}
+function renderKpisEmpty(){
+  var names=[["مجال أقصى Emax","Max field Emax"],["عامل استغلال المجال η","Field utilization η"],
+  ["جهد انهيار باشن (هواء)","Paschen breakdown (air)"],["تقدير SF6 التعليمي الموسوم","Educational SF6 estimate (labelled)"],
+  ["هامش الحماية","Protective margin"],["هامش MCOV","MCOV margin"],["زحف مطلوب (أساس طور-أرض USCD مبسّط)","Required creepage (phase-earth USCD-style)"],
+  ["هامش الزحف","Creepage margin"],["جهد بدء كورونا (بيك)","Corona onset (Peek)"],
+  ["نسبة بدء كورونا/تشغيل","Corona onset/operating"],["فقد عازل tan δ","Dielectric loss (tan δ)"],
+  ["مجال الطبقة 1","Layer-1 field"],["طاقة مخزنة عند الاختبار","Stored energy at test"],
+  ["متوسط تفريغ جزئي CSV","CSV mean PD"]];
+  $("kpiGrid").innerHTML=names.map(function(n){
+    return '<div class="kpi"><div class="kl">'+esc(T(n[0],n[1]))+'</div><div class="kv">—</div><div class="ku"></div></div>';}).join("");
+}
+var chartData={}, chartNotes={}, lastV=null;
+function setChart(id,bars,noteAr,noteEn){chartData[id]=bars;chartNotes[id]=(noteAr||noteEn)?[noteAr,noteEn]:null;drawChart(id);}
+function setupCanvas(id){
+  var cv=$(id); if(!cv||!cv.getContext)return null;
+  var dpr=Math.min(1.5,window.devicePixelRatio||1);
+  var W=cv.clientWidth||600,H=cv.clientHeight||230;
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+  var ctx=cv.getContext("2d"); ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H); ctx.font="12px system-ui";
+  return{ctx:ctx,W:W,H:H};
+}
+function drawChart(id){
+  var sc=setupCanvas(id); if(!sc)return;
+  var ctx=sc.ctx,W=sc.W,H=sc.H;
+  var bars=(chartData[id]||[]).filter(function(b){return b[2]!==null&&isFinite(b[2]);});
+  ctx.fillStyle="#9db8d2";
+  if(!bars.length){ctx.fillText(T("لا بيانات صالحة للرسم","No valid data to chart"),16,30);return;}
+  var maxPos=0,maxNeg=0;
+  bars.forEach(function(b){if(b[2]>maxPos)maxPos=b[2];if(b[2]<maxNeg)maxNeg=b[2];});
+  if(!(maxPos>0)&&!(maxNeg<0))maxPos=1;
+  var padL=14,padB=44,padT=chartNotes[id]?40:26,plotW=W-padL*2,plotH=H-padB-padT;
+  var range=(maxPos-maxNeg)||1;
+  var zeroY=padT+plotH*(maxPos/range);
+  if(chartNotes[id]){ctx.fillStyle="#fde68a";ctx.textAlign="start";
+    ctx.fillText(T(chartNotes[id][0],chartNotes[id][1]),padL,16);ctx.fillStyle="#9db8d2";}
+  ctx.strokeStyle="rgba(56,189,248,.5)";ctx.beginPath();ctx.moveTo(padL,zeroY);ctx.lineTo(W-padL,zeroY);ctx.stroke();
+  var cols=["#34d399","#38bdf8","#a78bfa","#fbbf24","#f472b6","#22d3ee","#facc15"];
+  var bw=plotW/bars.length;
+  bars.forEach(function(b,i){
+    var h=Math.abs(b[2])/range*plotH, x=padL+i*bw+bw*0.18, w=bw*0.64;
+    var neg=b[2]<0, y=neg?zeroY:zeroY-h;
+    var grad=ctx.createLinearGradient(0,y,0,y+Math.max(h,2));
+    grad.addColorStop(0,neg?"#ef4444":cols[i%cols.length]);
+    grad.addColorStop(1,neg?"rgba(239,68,68,.3)":"rgba(56,189,248,.25)");
+    ctx.fillStyle=grad;ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(x,y,w,Math.max(h,2),6);else ctx.rect(x,y,w,Math.max(h,2));
+    ctx.fill();
+    ctx.fillStyle=neg?"#fca5a5":"#e8f4ff";ctx.textAlign="center";
+    var valTxt=b[5]!==undefined&&b[5]!==null?b[5]:
+      fmt(b[2],b[4]===undefined?2:b[4])+(b[3]?" "+locUnit(b[3]):"");
+    ctx.fillText(valTxt,x+w/2,neg?Math.min(H-padB+14,y+h+14):Math.max(14,y-6));
+    ctx.fillStyle="#9db8d2";
+    var lab=T(b[0],b[1]); if(lab.length>22)lab=lab.slice(0,21)+"…";
+    ctx.fillText(lab,x+w/2,H-24);
+  });
+  ctx.textAlign="start";
+}
+function drawFieldChart(){
+  var sc=setupCanvas("chart1"); if(!sc||!lastR||!lastV)return;
+  var ctx=sc.ctx,W=sc.W,H=sc.H,v=lastV,R=lastR;
+  var padL=52,padR=16,padT=30,padB=42,plotW=W-padL-padR,plotH=H-padT-padB;
+  var pts=[],xLab="",title="";
+  if(v.geometry==="coaxial"){
+    var a=v.a_mm,b=v.b_mm;
+    for(var i=0;i<=60;i++){var r=a+(b-a)*i/60;
+      pts.push([r,v.v1/((r/10)*Math.log(b/a))]);}
+    xLab=T("نصف القطر r (mm) →","radius r (mm) →");
+    title=T("ملف المجال E(r) متحد المحور","Coaxial field profile E(r)");
+  }else if(v.geometry==="plate"){
+    pts=[[0,R.m1.emax],[v.gap_mm,R.m1.emax]];
+    xLab=T("المسافة عبر الفجوة (mm) →","distance across gap (mm) →");
+    title=T("مجال صفيحتين ثابت E=V/d","Parallel-plate uniform field E=V/d");
+  }else{
+    for(var j=0;j<=60;j++){var d=v.gap_mm*j/60;
+      pts.push([d,(v.v1/(v.r_mm/10))*Math.pow(v.r_mm/(v.r_mm+d),2)]);}
+    xLab=T("من سطح الكرة نحو المستوى (mm) →","from sphere surface to plane (mm) →");
+    title=T("ملف تقريبي موسوم كرة-مستوى","Labelled approx. sphere-plane profile");
+  }
+  var x0=pts[0][0],x1=pts[pts.length-1][0],y1=0;
+  pts.forEach(function(pt){if(pt[1]>y1)y1=pt[1];}); if(!(y1>0))y1=1; y1*=1.15;
+  function X(x){return padL+(x-x0)/((x1-x0)||1)*plotW;}
+  function Y(y){return padT+plotH-(y/y1)*plotH;}
+  ctx.strokeStyle="rgba(56,189,248,.4)";ctx.beginPath();
+  ctx.moveTo(padL,padT);ctx.lineTo(padL,padT+plotH);ctx.lineTo(padL+plotW,padT+plotH);ctx.stroke();
+  ctx.fillStyle="#9db8d2";ctx.textAlign="center";
+  for(var t=0;t<=4;t++){var xv=x0+(x1-x0)*t/4,yv=y1*t/4;
+    ctx.fillText(fmt(xv,0),X(xv),padT+plotH+16);
+    ctx.textAlign="end";ctx.fillText(fmt(yv,1),padL-5,Y(yv)+4);ctx.textAlign="center";}
+  ctx.fillText(xLab,padL+plotW/2,H-6);
+  ctx.textAlign="start";ctx.fillStyle="#fde68a";ctx.fillText(title,padL,16);
+  ctx.fillStyle="#9db8d2";ctx.fillText("E kV/cm RMS",6,16);
+  if(fin(R.m1.eavg)){ctx.strokeStyle="rgba(251,191,36,.7)";ctx.setLineDash([5,4]);
+    ctx.beginPath();ctx.moveTo(padL,Y(R.m1.eavg));ctx.lineTo(padL+plotW,Y(R.m1.eavg));ctx.stroke();
+    ctx.setLineDash([]);ctx.fillStyle="#fbbf24";
+    ctx.fillText("Eavg "+fmt(R.m1.eavg),padL+plotW-92,Y(R.m1.eavg)-5);}
+  ctx.strokeStyle="#34d399";ctx.lineWidth=2.4;ctx.beginPath();
+  pts.forEach(function(pt,i){if(i===0)ctx.moveTo(X(pt[0]),Y(pt[1]));else ctx.lineTo(X(pt[0]),Y(pt[1]));});
+  ctx.stroke();ctx.lineWidth=1;
+  ctx.fillStyle="#e8f4ff";
+  ctx.fillText("Emax "+fmt(R.m1.emax)+" kV/cm",X(pts[0][0])+4,Math.max(28,Y(pts[0][1])-6));
+}
+function drawPaschenChart(){
+  var sc=setupCanvas("chart2"); if(!sc||!lastR||!lastV)return;
+  var ctx=sc.ctx,W=sc.W,H=sc.H,v=lastV,R=lastR;
+  var padL=52,padR=16,padT=30,padB=42,plotW=W-padL-padR,plotH=H-padT-padB;
+  var pdMin=fin(R.m2.pdMin)&&R.m2.pdMin>0?R.m2.pdMin:1;
+  var pdOp=R.m2.pdTorrCm;
+  var lo=Math.log10(pdMin/30),hi=Math.log10(Math.max(pdOp*3,pdMin*300));
+  function vbAt(pd){var den=Math.log(v.paschA*pd)-Math.log(Math.log(1+1/v.gamma));
+    return den>0.03?v.paschB*pd/den/1000:null;}
+  var y1=Math.max((R.m2.vbMin||0.3)*5,fin(R.m2.vbAir)?R.m2.vbAir*1.35:0,1);
+  function X(pd){return padL+(Math.log10(pd)-lo)/(hi-lo)*plotW;}
+  function Y(y){return padT+plotH-(y/y1)*plotH;}
+  ctx.strokeStyle="rgba(56,189,248,.4)";ctx.beginPath();
+  ctx.moveTo(padL,padT);ctx.lineTo(padL,padT+plotH);ctx.lineTo(padL+plotW,padT+plotH);ctx.stroke();
+  ctx.fillStyle="#9db8d2";ctx.textAlign="center";
+  for(var t=0;t<=4;t++){var pd=Math.pow(10,lo+(hi-lo)*t/4),yv=y1*t/4;
+    ctx.fillText(fmt(pd,pd<1?2:0),X(pd),padT+plotH+16);
+    ctx.textAlign="end";ctx.fillText(fmt(yv,1),padL-5,Y(yv)+4);ctx.textAlign="center";}
+  ctx.fillText(T("p·d (Torr·cm) لوغاريتمي →","p·d (Torr·cm) log →"),padL+plotW/2,H-6);
+  ctx.textAlign="start";ctx.fillStyle="#fde68a";
+  ctx.fillText(T("منحنى باشن Vb مقابل p·d (ثوابت حية)","Paschen curve Vb vs p·d (live constants)"),padL,16);
+  ctx.fillStyle="#9db8d2";ctx.fillText("Vb kV peak",6,16);
+  ctx.strokeStyle="#38bdf8";ctx.lineWidth=2.4;ctx.beginPath();var started=false;
+  for(var i=0;i<=140;i++){var pd2=Math.pow(10,lo+(hi-lo)*i/140),vb=vbAt(pd2);
+    if(vb===null||vb>y1*1.02){started=false;continue;}
+    if(!started){ctx.moveTo(X(pd2),Y(vb));started=true;}else ctx.lineTo(X(pd2),Y(vb));}
+  ctx.stroke();ctx.lineWidth=1;
+  if(fin(R.m2.vbMin)){ctx.fillStyle="#fbbf24";ctx.beginPath();
+    ctx.arc(X(pdMin),Y(R.m2.vbMin),5,0,Math.PI*2);ctx.fill();
+    ctx.fillText(T("الأدنى ","minimum ")+fmt(R.m2.vbMin,3)+" kV",X(pdMin)+8,Y(R.m2.vbMin)-6);}
+  if(fin(R.m2.vbAir)&&pdOp>0){ctx.fillStyle="#34d399";ctx.beginPath();
+    ctx.arc(X(pdOp),Y(R.m2.vbAir),5,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#e8f4ff";
+    ctx.fillText(T("تشغيل ","operating ")+fmt(R.m2.vbAir)+" kV · SF6 "+fmt(R.m2.vbSf6)+" kV",
+      Math.min(X(pdOp)+8,W-190),Math.max(28,Y(R.m2.vbAir)-8));}
+  else{ctx.fillStyle="#fca5a5";
+    ctx.fillText(T("⚠ خارج نطاق باشن: المقام ≤0","⚠ Outside Paschen domain: denominator ≤0"),padL+8,padT+18);}
+}
+function drawCsvChart(){
+  var cv=$("chart10");
+  if(!cv||!lastCsv||!lastCsv.rows.length||!lastCsv.headerOk||lastCsv.tooMany){
+    var sc0=setupCanvas("chart10");
+    if(sc0){sc0.ctx.fillStyle="#9db8d2";
+      sc0.ctx.fillText(T("لا بيانات CSV صالحة للرسم — راجع رسالة القسم 10","No valid CSV data to chart — see Module 10 message"),16,30);}
+    return;}
+  var sc=setupCanvas("chart10"); if(!sc)return;
+  var ctx=sc.ctx,W=sc.W,H=sc.H;
+  var rows=lastCsv.rows;
+  var x0=Infinity,x1=-Infinity,y1=0;
+  rows.forEach(function(r){if(r.voltage_kv<x0)x0=r.voltage_kv;
+    if(r.voltage_kv>x1)x1=r.voltage_kv;if(r.pd_pc>y1)y1=r.pd_pc;});
+  var thr=lastV?lastV.pd_threshold:null;
+  if(fin(thr)&&thr>y1)y1=thr*1.1;
+  if(x1===x0){x0-=1;x1+=1;} if(!(y1>0))y1=1; y1*=1.08;
+  var padL=56,padR=16,padT=34,padB=44,plotW=W-padL-padR,plotH=H-padT-padB;
+  function X(x){return padL+(x-x0)/(x1-x0)*plotW;}
+  function Y(y){return padT+plotH-(y/y1)*plotH;}
+  ctx.strokeStyle="rgba(56,189,248,.4)";ctx.beginPath();
+  ctx.moveTo(padL,padT);ctx.lineTo(padL,padT+plotH);ctx.lineTo(padL+plotW,padT+plotH);ctx.stroke();
+  ctx.font="12px system-ui";ctx.fillStyle="#9db8d2";ctx.textAlign="center";
+  for(var t=0;t<=4;t++){var xv=x0+(x1-x0)*t/4,yv=y1*t/4;
+    ctx.fillText(fmt(xv,0),X(xv),padT+plotH+16);
+    ctx.strokeStyle="rgba(56,189,248,.14)";ctx.beginPath();
+    ctx.moveTo(padL,Y(yv));ctx.lineTo(padL+plotW,Y(yv));ctx.stroke();
+    ctx.textAlign="end";ctx.fillText(fmt(yv,0),padL-5,Y(yv)+4);ctx.textAlign="center";}
+  ctx.fillText(T("الجهد kV →","Voltage kV →"),padL+plotW/2,H-6);
+  ctx.textAlign="start";ctx.fillText(T("تفريغ جزئي pC","PD pC"),6,16);
+  if(fin(thr)){ctx.strokeStyle="#fbbf24";ctx.setLineDash([6,4]);ctx.beginPath();
+    ctx.moveTo(padL,Y(thr));ctx.lineTo(padL+plotW,Y(thr));ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle="#fbbf24";
+    ctx.fillText(T("العتبة ","threshold ")+fmt(thr,0)+" pC",padL+plotW-118,Y(thr)-5);}
+  var cs=lastR&&lastR.csv;
+  if(cs&&cs.reg){
+    /* clip segment to plot rectangle at true crossings (no slope distortion) */
+    var a=cs.reg.intercept,b=cs.reg.slope,seg=[];
+    function addPt(x,y){if(x>=x0-1e-9&&x<=x1+1e-9&&y>=-1e-9&&y<=y1+1e-9)
+      seg.push([Math.min(x1,Math.max(x0,x)),Math.min(y1,Math.max(0,y))]);}
+    addPt(x0,a+b*x0);addPt(x1,a+b*x1);
+    if(b!==0){addPt((0-a)/b,0);addPt((y1-a)/b,y1);}
+    seg.sort(function(p,q){return p[0]-q[0];});
+    if(seg.length>=2){ctx.strokeStyle="#a78bfa";ctx.lineWidth=2;ctx.beginPath();
+      ctx.moveTo(X(seg[0][0]),Y(seg[0][1]));
+      ctx.lineTo(X(seg[seg.length-1][0]),Y(seg[seg.length-1][1]));ctx.stroke();ctx.lineWidth=1;}
+    ctx.fillStyle="#c4b5fd";
+    ctx.fillText(T("انحدار: ميل ","regression: slope ")+fmt(b,2)+" pC/kV · R² "+fmt(cs.reg.r2,3),
+      padL+8,16);
+  }else{
+    ctx.fillStyle="#fca5a5";
+    ctx.fillText(T("الانحدار غير متاح (نقاط/تباين غير كافٍ)","Regression unavailable (insufficient points/variance)"),padL+8,16);
+  }
+  var stride=rows.length>2000?Math.ceil(rows.length/2000):1;
+  for(var i=0;i<rows.length;i+=stride){var r=rows[i];
+    ctx.fillStyle=fin(thr)&&r.pd_pc>thr?"#f87171":"#34d399";ctx.beginPath();
+    ctx.arc(X(r.voltage_kv),Y(r.pd_pc),4,0,Math.PI*2);ctx.fill();}
+}
+function renderCsv(){
+  var host=$("csvTable");
+  if(!lastCsv||!lastCsv.rows.length){host.innerHTML="";return;}
+  var head="<tr><th>"+esc(T("التاريخ","Date"))+"</th><th>voltage_kv</th><th>pd_pc</th><th>tan_delta_pct</th><th>capacitance_pf</th></tr>";
+  var shown=lastCsv.rows.slice(0,200);
+  var note=lastCsv.rows.length>200?
+    "<tr><td colspan='5'>"+esc(T("تُعرض أول 200 سجل من ","Showing first 200 of ")+lastCsv.rows.length+
+      T(" — الإحصاءات والانحدار على الكل"," — statistics/regression use all"))+"</td></tr>":"";
+  host.innerHTML=head+shown.map(function(r){
+    return "<tr><td class='num'>"+esc(r.date)+"</td><td class='num'>"+fmt(r.voltage_kv,1)+
+    "</td><td class='num'>"+fmt(r.pd_pc,0)+"</td><td class='num'>"+fmt(r.tan_delta_pct,2)+
+    "</td><td class='num'>"+fmt(r.capacitance_pf,0)+"</td></tr>";}).join("")+note;
+}
+function warn(id,ar,en){var el=$(id);if(el)el.textContent=(ar||en)?T(ar,en):"";}
+function reasonText(reason){
+  var colNames={voltage_kv:["جهد voltage_kv","voltage_kv"],pd_pc:["تفريغ pd_pc","pd_pc"],
+    tan_delta_pct:["tan_delta_pct","tan_delta_pct"],capacitance_pf:["سعة capacitance_pf","capacitance_pf"]};
+  if(reason==="header")return T("ترويسة غير مطابقة","header mismatch");
+  if(reason==="columns")return T("عدد أعمدة غير صحيح","wrong column count");
+  if(reason==="date")return T("تاريخ غير صالح","invalid date");
+  if(reason.indexOf("empty:")===0){var c1=reason.slice(6);
+    return T("حقل فارغ: ","empty field: ")+T(colNames[c1][0],colNames[c1][1]);}
+  if(reason.indexOf("format:")===0){var c2=reason.slice(7);
+    return T("صيغة رقمية غير صارمة (فراغ/+/hex/نقطة عارية): ","non-strict numeric format (space/+/hex/bare dot): ")+
+      T(colNames[c2][0],colNames[c2][1]);}
+  if(colNames[reason])return T("خارج النطاق: ","out of range: ")+T(colNames[reason][0],colNames[reason][1]);
+  return reason;
+}
+function moduleNamePair(key){
+  var names={m1:["القسم 1 المجال/الهندسة","Module 1 field/geometry"],
+   m2:["القسم 2 باشن","Module 2 Paschen"],m3:["القسم 3 تنسيق العزل","Module 3 coordination"],
+   m4:["القسم 4 المانعة","Module 4 arrester"],m5:["القسم 5 الزحف/الخلوص","Module 5 creepage/clearance"],
+   m6:["القسم 6 كورونا","Module 6 corona"],m7:["القسم 7 تفريغ جزئي/tan δ","Module 7 PD/tan δ"],
+   m8:["القسم 8 العزل الصلب","Module 8 solid insulation"],m9:["القسم 9 الاختبار","Module 9 testing"]};
+  return names[key]||[key,key];
+}
+function moduleName(key){var p=moduleNamePair(key);return T(p[0],p[1]);}
+function recompute(){
+  var got=readValues(),v=got.v; lastV=v;
+  lastCsv=parseCsv($("csvText").value);
+  var R=computeAll(v,lastCsv);
+  var invalid=got.bad.length>0||R.errors.length>0;
+  for(var m=1;m<=10;m++)FIELDS[m].forEach(function(f){
+    var el=$("in_"+f[0]); if(!el)return;
+    if(got.bad.indexOf(f[0])>=0||R.errors.indexOf(f[0])>=0)el.setAttribute("aria-invalid","true");
+    else el.removeAttribute("aria-invalid");});
+  if(invalid){
+    lastR=null;renderKpisEmpty();setExpStatus("","");
+    var pairs=[],seenPair={};
+    function addPair(p){var k=p[0]+"|"+p[1];if(!seenPair[k]){seenPair[k]=1;pairs.push(p);}}
+    got.bad.forEach(function(id){addPair(fieldLabelPair(id));});
+    R.errors.forEach(function(k){addPair(fieldDef(k)?fieldLabelPair(k):moduleNamePair(k));});
+    var namesAr=pairs.map(function(p){return p[0];}),namesEn=pairs.map(function(p){return p[1];});
+    var eb=$("errBox");eb.style.display="block";
+    eb.textContent=T("مدخلات غير صالحة أو خارج النطاق في: ","Invalid or out-of-range inputs in: ")+
+      T(namesAr.join("، "),namesEn.join(", "))+
+      T(" — المؤشرات تعرض — بدل قيم وهمية. صحّح القيم (مثلاً b>a في متحد المحور فقط، D>r).",
+        " — KPIs show — instead of fake values. Fix the values (e.g. b>a for coaxial only, D>r).");
+    if(!wasInvalid)logEvent("مدخلات غير صالحة: "+namesAr.join("، "),
+      "Invalid inputs: "+namesEn.join(", "));
+    wasInvalid=true;
+    for(var m2=1;m2<=10;m2++){cells("r"+m2,[]);warn("w"+m2,"","");}
+    chartData={};chartNotes={};
+    ["chartDash","chart1","chart2","chart3","chart4","chart5","chart6","chart7","chart8","chart9"].forEach(drawChart);
+    drawCsvChart();renderCsv();return;
+  }
+  wasInvalid=false;
+  $("errBox").style.display="none";
+  lastR=R;renderKpis(R);
+  cells("r1",[["مجال أقصى Emax","Max field Emax",R.m1.emax,"kV/cm RMS",2],
+    ["مجال متوسط Eavg","Average field Eavg",R.m1.eavg,"kV/cm RMS",2],
+    ["عامل استغلال η","Utilization η",R.m1.eta,"Eavg/Emax",3],
+    ["Emax عند الذروة","Emax at peak",R.m1.epeak,"kV/cm peak",2],
+    ["سعة لكل متر (متحد المحور)","Capacitance per metre (coaxial)",R.m1.capPerM,"pF/m",1]]);
+  warn("w1",(fin(R.m1.eta)&&R.m1.eta>1?
+      "⚠ η="+fmt(R.m1.eta,3)+" >1: انهيار تقريب كرة-مستوى (Emax≈V/r كرة معزولة، فجوة سطح-مستوى) — لا يُفسَّر كعامل استغلال حقيقي؛ المجال الحقيقي يحتاج حلاً عددياً.":
+      v.geometry==="sphere"?"تقريب كرة معزولة تعليمي موسوم Emax≈V/r، فجوة من سطح الكرة إلى المستوى — المجال الحقيقي كرة-مستوى يحتاج حلاً عددياً.":""),
+    (fin(R.m1.eta)&&R.m1.eta>1?
+      "⚠ η="+fmt(R.m1.eta,3)+" >1: sphere-plane approximation breakdown (isolated-sphere Emax≈V/r, surface-to-plane gap) — do not read as a true utilization factor; the real field needs a numerical solution.":
+      v.geometry==="sphere"?"Labelled isolated-sphere educational approximation Emax≈V/r, gap surface-to-plane — true sphere-plane field needs a numerical solution.":""));
+  cells("r2",[["جهد انهيار الهواء Vb","Air breakdown Vb",R.m2.vbAir,"kV peak",2],
+    ["تقدير SF6 (موسوم)","SF6 estimate (labelled)",R.m2.vbSf6,"kV peak",2],
+    ["شدة انهيار متوسطة","Mean breakdown strength",R.m2.ebd,"kV/cm peak",2],
+    ["p·d","p·d",R.m2.pdTorrCm,"Torr·cm",1],
+    ["هامش الانهيار/ذروة التشغيل","Breakdown/operating-peak margin",R.m2.margin,"×",3],
+    ["أدنى باشن تقريبي","Approx. Paschen minimum",R.m2.vbMin,T("kV عند pd=","kV at pd=")+fmt(R.m2.pdMin,2)+" Torr·cm",3],
+    ["مقام باشن","Paschen denominator",R.m2.denominator,T("يجب >0","must be >0"),3]]);
+  warn("w2",!R.m2.paschenValid?
+      "⚠ خطأ نطاق باشن: المقام ln(A·pd)−ln(ln(1+1/γ)) = "+fmt(R.m2.denominator,3)+" ≤0 عند p·d="+fmt(R.m2.pdTorrCm,3)+" Torr·cm — لا يوجد Vb صالح في هذا النموذج، المؤشر — والتصدير محظور. زد p·d أو عدّل A/γ.":
+      (R.m2.nearSingularity?"⚠ قرب مفردة باشن (المقام "+fmt(R.m2.denominator,3)+" صغير) — Vb شديد الحساسية هنا. ":"")+
+      "ثوابت هواء تعليمية موسومة قابلة للتحرير؛ الانهيار الحقيقي يعتمد على شكل الأقطاب والرطوبة وخشونة السطح — ليس تصميم فجوة.",
+    !R.m2.paschenValid?
+      "⚠ Paschen domain error: denominator ln(A·pd)−ln(ln(1+1/γ)) = "+fmt(R.m2.denominator,3)+" ≤0 at p·d="+fmt(R.m2.pdTorrCm,3)+" Torr·cm — no valid Vb in this model, KPI shows — and export is blocked. Increase p·d or adjust A/γ.":
+      (R.m2.nearSingularity?"⚠ Near Paschen singularity (denominator "+fmt(R.m2.denominator,3)+" is small) — Vb is very sensitive here. ":"")+
+      "Labelled editable educational air constants; real breakdown depends on electrode shape, humidity and surface roughness — not gap design.");
+  cells("r3",[["هامش الحماية","Protective margin",R.m3.marginPct,"%",1],
+    ["عامل الأمان BIL/Up","Safety factor BIL/Up",R.m3.sf,"×",3],
+    ["BIL مطلوب للهامش الهدف","BIL required for target margin",R.m3.bilReq,"kV peak",1],
+    ["فائض BIL فوق Up","BIL headroom over Up",R.m3.headroom,"kV peak",1]]);
+  warn("w3",v.bil<v.up?"⚠ BIL ("+fmt(v.bil,0)+" kV) < Up ("+fmt(v.up,0)+" kV): لا هامش حماية أصلاً — راجع القيم (تعليمي، ليس حكم تصميم).":
+      R.m3.marginPct<v.margin_target?"تنبيه تعليمي: الهامش "+fmt(R.m3.marginPct,1)+"٪ دون هامشك الهدف المدخل "+fmt(v.margin_target,0)+"٪ — راجع BIL/Up (ليس حكم تصميم).":"",
+    v.bil<v.up?"⚠ BIL ("+fmt(v.bil,0)+" kV) < Up ("+fmt(v.up,0)+" kV): no protective margin at all — review values (educational, not a design verdict).":
+      R.m3.marginPct<v.margin_target?"Educational note: margin "+fmt(R.m3.marginPct,1)+"% is below your entered target "+fmt(v.margin_target,0)+"% — review BIL/Up (not a design verdict).":"");
+  cells("r4",[["جهد طور-أرض Uph","Phase-earth voltage Uph",R.m4.uph,"kV RMS",2],
+    ["جهد مؤقت TOV","Temporary overvoltage TOV",R.m4.tov,"kV RMS",2],
+    ["هامش MCOV فوق Uph","MCOV margin over Uph",R.m4.mcovMargin,"%",1],
+    ["Ur أدنى تقريبي (مبسّط)","Approx. minimum Ur (simplified)",R.m4.urMin,"kV RMS",2],
+    ["تيار تفريغ مبسّط موسوم","Simplified discharge current (labelled)",R.m4.idis,"kA peak",3],
+    ["طاقة مانعة تقريبية","Approx. arrester energy",R.m4.energy,"kJ",2],
+    ["Uc/Ur تقريبي","Approx. Uc/Ur",R.m4.ucUr,T("≈0.8 تعليمياً","≈0.8 educationally"),3]]);
+  warn("w4",(v.mcov<R.m4.uph?"⚠ MCOV المختار دون جهد طور-أرض المستمر — غير مقبول حتى تعليمياً. ":"")+
+      (v.uin<=v.up?"ملاحظة: Uin ≤ Up فالمانعة لا توصّل في هذا النموذج وتيار التفريغ صفر بصيغة max(0,Uin−Up)/Z. ":"")+
+      "مطابقة تعليمية: Uc/Ur≈"+fmt(R.m4.ucUr,3)+" (الشائع تقريباً 0.8). اختيار تعليمي مبسّط موسوم — ليس اختيار مانعة وفق IEC 60099.",
+    (v.mcov<R.m4.uph?"⚠ Selected MCOV is below continuous phase-earth voltage — unacceptable even educationally. ":"")+
+      (v.uin<=v.up?"Note: Uin ≤ Up, so the arrester would not conduct in this model and discharge current is zero via max(0,Uin−Up)/Z. ":"")+
+      "Educational reconciliation: Uc/Ur≈"+fmt(R.m4.ucUr,3)+" (commonly ≈0.8). Labelled simplified educational selection — not IEC 60099 arrester selection.");
+  cells("r5",[["زحف نوعي مختار","Selected specific creepage",R.m5.spec,"mm/kV phase-earth",1],
+    ["Um/√3 طور-أرض","Um/√3 phase-earth",R.m5.umPhaseEarth,"kV RMS",2],
+    ["زحف مطلوب (Um/√3×نوعي)","Required creepage (Um/√3×specific)",R.m5.creepReq,"mm",1],
+    ["هامش الزحف المتوفر","Provided creepage margin",R.m5.creepMargin,"%",2],
+    ["زحف متوفر لكل kV طور-أرض","Provided creepage per kV phase-earth",R.m5.creepPerKv,"mm/kV phase-earth",2],
+    ["خلوص مبسّط موسوم (من BIL قسم3)","Simplified clearance (labelled, from Module 3 BIL)",R.m5.clearanceM,"m",3]]);
+  warn("w5",(fin(R.m5.creepMargin)&&R.m5.creepMargin<0?"⚠ هامش زحف سالب "+fmt(R.m5.creepMargin,2)+"٪: المتوفر دون المطلوب في هذا النموذج التعليمي. ":"")+
+      "الأساس mm/kV طور-أرض (USCD مبسّط، ليس تصميم IEC 60815) والزحف المطلوب=(Um/√3)×نوعي. الخلوص من BIL القسم 3 تقدير مجال مبسّط لا جدول معتمد.",
+    (fin(R.m5.creepMargin)&&R.m5.creepMargin<0?"⚠ Negative creepage margin "+fmt(R.m5.creepMargin,2)+"%: provided is below required in this educational model. ":"")+
+      "Basis mm/kV phase-earth (USCD-style simplified, not IEC 60815 design); required=(Um/√3)×specific. Clearance from Module 3 BIL is a simplified field estimate, not a certified table.");
+  cells("r6",[["عامل كثافة الهواء δ","Air-density factor δ",R.m6.delta,"—",3],
+    ["تدرج بدء كورونا g0 (بيك)","Corona onset gradient g0 (Peek)",R.m6.g0,"kV/cm peak",2],
+    ["جهد بدء طوري Vc","Phase onset voltage Vc",R.m6.vcRms,"kV RMS",1],
+    ["جهد تشغيل طوري","Operating phase voltage",R.m6.vop,"kV RMS",2],
+    ["نسبة البدء/التشغيل","Onset/operating ratio",R.m6.margin,"×",2],
+    ["تدرج سطح تشغيلي","Operating surface gradient",R.m6.gradOp,"kV/cm peak",2],
+    ["فقد كورونا مبسّط موسوم","Simplified corona loss (labelled)",R.m6.loss,"kW/km/phase",3]]);
+  warn("w6",(R.m6.loss>0?"التشغيل فوق بدء كورونا في هذا النموذج التعليمي — الفقد تجريبي مبسّط موسوم للطقس الجيد فقط. ":"التشغيل دون بدء كورونا في هذا النموذج — فقد كورونا صفر هنا (لا يشمل مطراً/تلوثاً). ")+
+      (v.freq>60?"⚠ التردد "+fmt(v.freq,0)+" Hz فوق ~60 Hz: صيغة فقد بيك المبسّطة خارج نطاقها التعليمي المعتاد. ":"")+
+      "D تباعد سلكين تقريبي، الضغط الجوي خاص بهذا القسم، وجهد التشغيل من Us القسم 4.",
+    (R.m6.loss>0?"Operating above corona onset in this educational model — loss is labelled simplified empirical, fair weather only. ":"Operating below corona onset in this model — corona loss is zero here (rain/contamination excluded). ")+
+      (v.freq>60?"⚠ Frequency "+fmt(v.freq,0)+" Hz is above ~60 Hz: the simplified Peek loss expression is outside its usual educational range. ":"")+
+      "D is approximate two-wire spacing, atmospheric pressure is this module's own, operating voltage from Module 4 Us.");
+  cells("r7",[["فقد عازل P","Dielectric loss P",R.m7.lossW,"W",3],
+    ["تيار سعوي","Capacitive current",R.m7.currentMa,"mA RMS",3],
+    ["قدرة مفاعلة","Reactive power",R.m7.reactiveVar,"var",1],
+    ["تيار تفريغ جزئي متوسط","Mean PD current",R.m7.pdCurrentNa,"nA",2],
+    ["طاقة نبضة تقريبية (أساس ذروة q·√2·Vrms)","Approx. pulse energy (peak basis q·√2·Vrms)",R.m7.pulseEnergyUj,"µJ",2],
+    ["قدرة تفريغ جزئي تقريبية","Approx. PD power",R.m7.pdPowerMw,"mW",3]]);
+  warn("w7","تشخيص تعليمي غير معاير — ليس قياس تفريغ جزئي معايراً وفق IEC 60270 ولا تشخيصاً. التردد من القسم 6 وطاقة النبضة على أساس ذروة الجهد."+
+      (v.tand>0.1?" ⚠ tan δ="+fmt(v.tand,3)+" (>0.1) مرتفع جداً — تحقق أنه نسبة لا نسبة مئوية.":"")+
+      (v.q_pc>100000?" ⚠ q="+fmt(v.q_pc,0)+" pC ضخم جداً لشحنة ظاهرية — تحقق من الوحدة/القيمة.":""),
+    "Educational uncalibrated diagnostics — not IEC 60270 calibrated PD measurement or diagnosis. Frequency from Module 6; pulse energy on peak-voltage basis."+
+      (v.tand>0.1?" ⚠ tan δ="+fmt(v.tand,3)+" (>0.1) is very high — check it is a ratio, not percent.":"")+
+      (v.q_pc>100000?" ⚠ q="+fmt(v.q_pc,0)+" pC is huge for apparent charge — check unit/value.":""));
+  cells("r8",[["جهد انهيار (قوة مدخلة)","Breakdown voltage (user strength)",R.m8.vbd,"kV RMS equiv.",1],
+    ["هامش الانهيار/Uph قسم4","Breakdown/Module 4 Uph margin",R.m8.margin8,"×",2],
+    ["Ebd قانون قوة موسوم","Ebd labelled power law",R.m8.ebdWeib,"kV/mm RMS equiv.",2],
+    ["Vbd قانون قوة موسوم","Vbd labelled power law",R.m8.vbdWeib,"kV RMS equiv.",1],
+    ["مجال طبقة 1","Layer-1 field",R.m8.e1,"kV/mm RMS",2],
+    ["مجال طبقة 2","Layer-2 field",R.m8.e2,"kV/mm RMS",2],
+    ["جهد طبقة 1 + طبقة 2","Layer voltages 1 + 2",fmt(R.m8.vLayer1,2)+" + "+fmt(R.m8.vLayer2,2),"kV (= applied)",2]]);
+  warn("w8","قانون السمك شبيه بويبول تجريبي موسوم وقيم Ebd بأساس مكافئ RMS — القوة الحقيقية تعتمد على المادة والعيوب والحرارة والرطوبة. تدرج الطبقات سعوي AC لجهد v1 قسم1؛ في DC التوزيع مقاومي."+
+      (v.weib_n>1?" ⚠ الأس n="+fmt(v.weib_n,2)+" >1 غير معتاد لقانون سمك — تحقق من القيمة.":"")+
+      ((v.thick_mm>100||v.d1_mm>100||v.d2_mm>100)?" ⚠ سمك فوق 100 mm — تحقق من الوحدة/المعقولية.":""),
+    "Thickness law is a labelled Weibull-like empirical fit and Ebd values are RMS-equivalent — real strength depends on material, defects, temperature and moisture. Layer grading is AC capacitive at Module 1 v1; DC grading is resistive."+
+      (v.weib_n>1?" ⚠ Exponent n="+fmt(v.weib_n,2)+" >1 is unusual for a thickness law — check the value.":"")+
+      ((v.thick_mm>100||v.d1_mm>100||v.d2_mm>100)?" ⚠ Thickness above 100 mm — check unit/plausibility.":""));
+  cells("r9",[["جهد اختبار AC تعليمي","Educational AC test voltage",R.m9.utest,"kV RMS",2],
+    ["ذروة جهد الاختبار","Test voltage peak",R.m9.utestPeak,"kV peak",2],
+    ["نسبة مقسم الجهد","Divider ratio",R.m9.divRatio,":1",1],
+    ["خرج المقسم","Divider output",R.m9.divOutV,"V RMS",2],
+    ["طاقة مخزنة ½CV²","Stored energy ½CV²",R.m9.storedJ,"J",1],
+    ["شحنة عند الذروة","Charge at peak",R.m9.chargeMc,"mC",3]]);
+  warn("w9","⚡ طاقة مخزنة "+fmt(R.m9.storedJ,1)+" J: "+
+      (R.m9.storedJ>=10?"طاقة بهذا الحجم قد تكون قاتلة — تفريغ وتأريض بأشخاص مؤهلين فقط.":
+       R.m9.storedJ>=1?"طاقة خطرة يجب تفريغها وتأريضها بأشخاص مؤهلين فقط.":
+       R.m9.storedJ>0?"حتى الطاقة الصغيرة تعني جسماً مشحوناً — عاملها كحية وفرّغها بمؤهلين فقط.":
+       "لا طاقة مخزنة محسوبة هنا، لكن عامل أي جسم اختبار كحي حتى يثبت العكس بمؤهلين.")+
+      (fin(R.m9.divOutV)&&R.m9.divOutV>50?" ⚠ خرج المقسم "+fmt(R.m9.divOutV,1)+" V فوق 50 V — علّمه كجهد خطر.":"")+
+      " جهد الاختبار من Us القسم 4. تعليمي، ليس إجراء اختبار.",
+    "⚡ Stored energy "+fmt(R.m9.storedJ,1)+" J: "+
+      (R.m9.storedJ>=10?"energy of this size can be lethal — discharge/earth by qualified personnel only.":
+       R.m9.storedJ>=1?"hazardous energy — discharge/earth by qualified personnel only.":
+       R.m9.storedJ>0?"even small stored energy means a charged object — treat as live, discharge by qualified personnel only.":
+       "no stored energy computed here, but treat any test object as live until proven otherwise by qualified personnel.")+
+      (fin(R.m9.divOutV)&&R.m9.divOutV>50?" ⚠ Divider output "+fmt(R.m9.divOutV,1)+" V is above 50 V — flag as hazardous voltage.":"")+
+      " Test voltage from Module 4 Us. Educational, not a test procedure.");
+  var cs=R.csv;
+  if(cs){
+    cells("r10",[["سجلات صالحة","Valid records",cs.n,"records",0],
+      ["متوسط تفريغ جزئي","Mean PD",cs.meanPd,"pC",1],
+      ["أقصى تفريغ جزئي","Max PD",cs.maxPd,"pC",0],
+      ["متوسط tan δ","Mean tan δ",cs.meanTd,"%",3],
+      ["أقصى tan δ","Max tan δ",cs.maxTd,"%",2],
+      ["متوسط سعة","Mean capacitance",cs.meanCap,"pF",1],
+      ["سجلات فوق العتبة","Records above threshold",cs.above,"records",0],
+      ["ميل انحدار PD-جهد","PD-voltage regression slope",cs.reg?cs.reg.slope:null,"pC/kV",2],
+      ["تقاطع الانحدار","Regression intercept",cs.reg?cs.reg.intercept:null,"pC",1],
+      ["R² الانحدار","Regression R²",cs.reg?cs.reg.r2:null,"—",3]]);
+  }else cells("r10",[]);
+  var rej=lastCsv.rejected;
+  var w10parts=[];
+  if(lastCsv.empty)w10parts.push(T("ملف/نص CSV فارغ — لا ترويسة ولا سجلات؛ الصق CSV بالترويسة الدقيقة أو استعد العيّنة.",
+    "Empty CSV text/file — no header or records; paste CSV with the exact header or restore the sample."));
+  else if(!lastCsv.headerOk)w10parts.push(T("⚠ ترويسة غير مطابقة — رُفض التحليل كله واستُبعدت الصفوف من المؤشرات والتصدير. يجب أن تكون بالضبط: date,voltage_kv,pd_pc,tan_delta_pct,capacitance_pf",
+    "⚠ Header mismatch — whole analysis refused; rows excluded from KPIs and export. Must be exactly: date,voltage_kv,pd_pc,tan_delta_pct,capacitance_pf"));
+  else if(lastCsv.tooMany)w10parts.push(T("⚠ تجاوز حد 10,000 سجل — رُفض التحليل كله؛ قسّم الملف أو قلّل السجلات.",
+    "⚠ Over the 10,000-record cap — whole analysis refused; split the file or reduce records."));
+  else if(!lastCsv.rows.length)w10parts.push(T("لا سجلات صالحة (ترويسة فقط أو كل الصفوف مرفوضة) — لا إحصاءات ولا تصدير CSV.",
+    "No valid records (header only or all rows rejected) — no statistics and no CSV export."));
+  if(rej.length)w10parts.push(T("صفوف مرفوضة ("+rej.length+"): ","Rejected rows ("+rej.length+"): ")+
+    rej.slice(0,8).map(function(r){return T("سطر ","line ")+r.line+" ("+reasonText(r.reason)+")";}).join(T("، ",", "))+
+    (rej.length>8?" …":""));
+  if(lastCsv.duplicates&&lastCsv.duplicates.length)
+    w10parts.push(T("⚠ تواريخ مكررة: ","⚠ Duplicate dates: ")+lastCsv.duplicates.slice(0,8).join(", "));
+  if(lastCsv.rows.length)w10parts.push(csvSynthetic?
+    T("عيّنة اصطناعية SYNTHETIC — ليست قياسات حقيقية.","SYNTHETIC sample — not real measurements."):
+    T("بيانات مستخدم — لم تُطبَّع أي قيمة صامتاً.","User data — no value was silently normalised."));
+  if(csvStale)w10parts.push(T("(النص عُدّل بعد آخر تحليل صريح — النتائج المعروضة من النص الحالي)",
+    "(Text edited after last explicit analysis — displayed results are from current text)"));
+  $("w10").textContent=w10parts.join(" ");
+  renderCsv();
+  setChart("chartDash",[["هامش حماية","Protective margin",R.m3.marginPct/10,"",1,fmt(R.m3.marginPct,1)+" %"],
+    ["هامش MCOV","MCOV margin",R.m4.mcovMargin,"%",1],
+    ["هامش زحف","Creepage margin",R.m5.creepMargin,"%",2],
+    ["كورونا بدء/تشغيل","Corona onset/operating",fin(R.m6.margin)?R.m6.margin*10:null,"",1,fmt(R.m6.margin,2)+" ×"],
+    ["η استغلال","η utilization",fin(R.m1.eta)?R.m1.eta*100:null,"",1,fmt(R.m1.eta,3)]],
+    "أعمدة مقاسة للعرض: هامش الحماية ÷10، كورونا ×10، η×100 — التسميات قيم حقيقية، والسالب تحت الصفر",
+    "Display-scaled bars: protective margin ÷10, corona ×10, η×100 — labels are real values, negatives below zero");
+  drawFieldChart();
+  drawPaschenChart();
+  setChart("chart3",[["BIL","BIL",v.bil,"kV peak",0],["Up","Up",v.up,"kV peak",0],["BIL مطلوب","BIL required",R.m3.bilReq,"kV peak",0]]);
+  setChart("chart4",[["Uph","Uph",R.m4.uph,"kV RMS",1],["TOV","TOV",R.m4.tov,"kV RMS",1],["MCOV","MCOV",v.mcov,"kV RMS",1],["Ur أدنى","Min Ur",R.m4.urMin,"kV RMS",1]]);
+  setChart("chart5",[["مطلوب a","Req. a",R.m5.creepReqAll.a,"mm",0],["مطلوب b","Req. b",R.m5.creepReqAll.b,"mm",0],
+    ["مطلوب c","Req. c",R.m5.creepReqAll.c,"mm",0],["مطلوب d","Req. d",R.m5.creepReqAll.d,"mm",0],
+    ["مطلوب e","Req. e",R.m5.creepReqAll.e,"mm",0],["متوفر","Provided",v.creep_provided,"mm",0],
+    ["خلوص","Clearance",fin(R.m5.clearanceM)?R.m5.clearanceM*1000:null,"mm",0]],
+    "كل أصناف التلوث a–e + المتوفر + الخلوص (mm) — أساس طور-أرض USCD مبسّط",
+    "All pollution classes a–e + provided + clearance (mm) — phase-earth USCD-style basis");
+  setChart("chart6",[["بدء كورونا Vc","Corona onset Vc",R.m6.vcRms,"kV RMS",1],["تشغيل طوري","Operating phase",R.m6.vop,"kV RMS",1]],
+    "فقد كورونا المبسّط الموسوم: "+fmt(R.m6.loss,3)+" kW/km/طور (طقس جيد)",
+    "Labelled simplified corona loss: "+fmt(R.m6.loss,3)+" kW/km/phase (fair weather)");
+  setChart("chart7",[["فقد عازل","Dielectric loss",R.m7.lossW*1000,"mW",1],
+    ["قدرة PD تقريبية","Approx. PD power",R.m7.pdPowerMw,"mW",3]],
+    "الوحدتان mW — فقد عازل مقابل قدرة تفريغ جزئي تقريبية (أساس ذروة)",
+    "Both in mW — dielectric loss vs approx. PD power (peak basis)");
+  setChart("chart8",[["Vbd قوة مدخلة","Vbd user strength",R.m8.vbd,"kV RMS equiv.",1],
+    ["Vbd قانون موسوم","Vbd labelled law",R.m8.vbdWeib,"kV RMS equiv.",1],
+    ["Uph قسم4","Module 4 Uph",R.m4.uph,"kV RMS",1]]);
+  setChart("chart9",[["اختبار RMS","Test RMS",R.m9.utest,"kV RMS",1],
+    ["ذروة اختبار","Test peak",R.m9.utestPeak,"kV peak",1],
+    ["Uph قسم4","Module 4 Uph",R.m4.uph,"kV RMS",1]],
+    "جهود فقط (kV) — الطاقة المخزنة "+fmt(R.m9.storedJ,1)+" J في النتائج أعلاه",
+    "Voltages only (kV) — stored energy "+fmt(R.m9.storedJ,1)+" J in results above");
+  drawCsvChart();
+}
+function exportBlockReason(){
+  if(!lastR)return["لا نتائج صالحة للتصدير — صحّح المدخلات أولاً","No valid results to export — fix inputs first"];
+  if(!lastR.m2.paschenValid)return["التصدير محظور: خطأ نطاق باشن (المقام ≤0) — لا يُصدَّر Vb فارغ صامتاً",
+    "Export blocked: Paschen domain error (denominator ≤0) — null Vb is never silently exported"];
+  if(!lastCsv||lastCsv.empty)return["التصدير محظور: CSV فارغ","Export blocked: CSV is empty"];
+  if(!lastCsv.headerOk)return["التصدير محظور: ترويسة CSV غير مطابقة والتحليل مرفوض",
+    "Export blocked: CSV header mismatch, analysis refused"];
+  if(lastCsv.tooMany)return["التصدير محظور: CSV فوق حد 10,000 سجل","Export blocked: CSV over 10,000-record cap"];
+  if(!lastCsv.rows.length)return["التصدير محظور: لا سجلات CSV صالحة","Export blocked: no valid CSV records"];
+  return null;
+}
+function exportData(){
+  if(exportBlockReason())return null;
+  var R=lastR,got=readValues();
+  return{lab:"LAB 73 — High Voltage & Electrical Insulation Engineering Lab",
+    developer:"المطور مرتضى / Developer Mortada",
+    timestamp:new Date().toISOString(),language:lang,
+    educational_only:true,inputs:got.v,
+    kpis:{emax_kv_cm_rms:R.m1.emax,utilization_eta:R.m1.eta,paschen_air_kv_peak:R.m2.vbAir,
+      sf6_estimate_kv_peak_labelled:R.m2.vbSf6,protective_margin_pct:R.m3.marginPct,
+      mcov_margin_pct:R.m4.mcovMargin,creepage_required_mm:R.m5.creepReq,
+      creepage_margin_pct:R.m5.creepMargin,corona_onset_kv_rms_phase:R.m6.vcRms,
+      corona_margin_ratio:R.m6.margin,dielectric_loss_w:R.m7.lossW,
+      layer1_field_kv_mm_rms:R.m8.e1,stored_energy_j:R.m9.storedJ,
+      csv_mean_pd_pc:R.csv?R.csv.meanPd:null},
+    details:{geometry:got.v.geometry,eavg_kv_cm_rms:R.m1.eavg,emax_peak_kv_cm:R.m1.epeak,
+      capacitance_pf_per_m_coaxial:R.m1.capPerM,
+      paschen_denominator:R.m2.denominator,paschen_valid:R.m2.paschenValid,
+      paschen_pd_torr_cm:R.m2.pdTorrCm,paschen_min_kv:R.m2.vbMin,
+      safety_factor_bil_up:R.m3.sf,bil_required_kv_peak:R.m3.bilReq,headroom_kv_peak:R.m3.headroom,
+      uph_kv_rms:R.m4.uph,tov_kv_rms:R.m4.tov,ur_min_kv_rms_simplified:R.m4.urMin,
+      uc_ur_approx:R.m4.ucUr,discharge_current_ka_peak_simplified:R.m4.idis,
+      arrester_energy_kj_approx:R.m4.energy,
+      creepage_basis:"mm/kV phase-earth (USCD-style simplified, not IEC 60815 design)",
+      um_phase_earth_kv_rms:R.m5.umPhaseEarth,specific_creepage_mm_per_kv_phase_earth:R.m5.spec,
+      creepage_provided_per_kv_phase_earth:R.m5.creepPerKv,
+      creepage_required_all_classes_mm:R.m5.creepReqAll,clearance_m_simplified_from_module3_bil:R.m5.clearanceM,
+      corona_delta:R.m6.delta,corona_g0_kv_cm_peak:R.m6.g0,corona_operating_kv_rms_phase:R.m6.vop,
+      corona_loss_kw_km_phase_simplified_fair_weather:R.m6.loss,
+      dielectric_current_ma_rms:R.m7.currentMa,reactive_power_var:R.m7.reactiveVar,
+      pd_mean_current_na:R.m7.pdCurrentNa,pulse_energy_uj_peak_basis:R.m7.pulseEnergyUj,
+      pd_power_mw_peak_basis:R.m7.pdPowerMw,
+      breakdown_kv_rms_equiv:R.m8.vbd,breakdown_margin_vs_module4_uph:R.m8.margin8,
+      layer2_field_kv_mm_rms:R.m8.e2,layer1_voltage_kv:R.m8.vLayer1,layer2_voltage_kv:R.m8.vLayer2,
+      test_voltage_kv_rms:R.m9.utest,test_peak_kv:R.m9.utestPeak,divider_ratio:R.m9.divRatio,
+      divider_output_v_rms:R.m9.divOutV,charge_mc_at_peak:R.m9.chargeMc},
+    csv:{synthetic:csvSynthetic,edited_since_explicit_analysis:csvStale,results_current:true,
+      header_ok:lastCsv.headerOk,empty:lastCsv.empty,too_many_records:lastCsv.tooMany,
+      valid_records:R.csv?R.csv.n:0,rejected_count:lastCsv.rejected.length,
+      rejected:lastCsv.rejected,duplicate_dates:lastCsv.duplicates,
+      mean_pd_pc:R.csv?R.csv.meanPd:null,max_pd_pc:R.csv?R.csv.maxPd:null,
+      min_pd_pc:R.csv?R.csv.minPd:null,mean_voltage_kv:R.csv?R.csv.meanV:null,
+      mean_tan_delta_pct:R.csv?R.csv.meanTd:null,max_tan_delta_pct:R.csv?R.csv.maxTd:null,
+      mean_capacitance_pf:R.csv?R.csv.meanCap:null,
+      records_above_threshold:R.csv?R.csv.above:null,pd_threshold_pc:got.v.pd_threshold,
+      regression_slope_pc_per_kv:R.csv&&R.csv.reg?R.csv.reg.slope:null,
+      regression_intercept_pc:R.csv&&R.csv.reg?R.csv.reg.intercept:null,
+      regression_r2:R.csv&&R.csv.reg?R.csv.reg.r2:null}};
+}
+function download(name,text,type){
+  var blob=new Blob([text],{type:type});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+function csvCell(x){if(x===null||x===undefined)return "";var s=String(x);
+  return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+</script>
+<script>
+"use strict";
+/* Sabouna AI */
+function sabAdd(text,who){
+  var d=document.createElement("div");d.className="msg "+who;d.textContent=text;
+  $("sabMsgs").appendChild(d);$("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;return d;
+}
+function has(){var t=arguments[0];for(var i=1;i<arguments.length;i++)if(t.indexOf(arguments[i])>=0)return true;return false;}
+function normQ(q){
+  return String(q).toLowerCase()
+    .replace(/[ً-ٰٟ]/g,"").replace(/ـ/g,"")
+    .replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه");
+}
+function localAnswer(q){
+  var t=normQ(q),R=lastR;
+  var v=lastV||{};
+  /* safety BEFORE greeting: سلامة must not be read as سلام */
+  if(has(t,"سلامه","safety","خطر","danger","قاتل","lethal"))
+    return T("الجهد العالي قاتل: طاقة مخزنة حتى بعد الفصل، قوس وميضي، وجهود مستحثة. هذا المختبر تعليمي فقط — لا بناء معدات ولا عمل حقيقي إلا بمؤهلين ومخوّلين مع تأريض وتفريغ وإجراءات معتمدة.",
+      "High voltage kills: stored energy even after disconnection, arc flash, induced voltages. This lab is educational only — no equipment construction and no real work except by qualified, authorised personnel with earthing, discharge and approved procedures.");
+  if((has(t,"مرحبا","هلا","سلام عليكم")||/(^|\s)(hi|hello|hey)(\s|!|\.|$)/.test(t)||t.trim()==="سلام")&&t.length<30)
+    return T("هلا! أنا صابونة AI. اسألني عن المؤشرات الحية أو أي قسم: مجال، باشن، تنسيق، مانعة، زحف، كورونا، تفريغ جزئي، عزل صلب، اختبار، CSV.",
+      "Hi! I am Sabouna AI. Ask me about the live KPIs or any module: field, Paschen, coordination, arrester, creepage, corona, PD, solid insulation, testing, CSV.");
+  if(has(t,"من صنعك","من طورك","who made","who developed","مطورك"))
+    return T("طوّرني المطور مرتضى / Developer Mortada.","I was developed by المطور مرتضى / Developer Mortada.");
+  if(has(t,"اسمك","your name"))
+    return T("اسمي صابونة AI.","My name is Sabouna AI.");
+  if(has(t,"مؤشر","kpi","لوحه","dashboard","حيه","live")){
+    if(!R)return T("المدخلات الحالية غير صالحة فالمؤشرات تعرض —. صحّح الخطأ الأحمر فوق لوحة التحكم.",
+      "Current inputs are invalid so KPIs show —. Fix the red error above the dashboard.");
+    return T("المؤشرات الحية: Emax ‏"+fmt(R.m1.emax)+" kV/cm وη ‏"+fmt(R.m1.eta,3)+
+      "، انهيار باشن هواء "+(R.m2.paschenValid?fmt(R.m2.vbAir)+" kV ذروة":"غير صالح (خطأ نطاق باشن، المقام ≤0)")+
+      "، هامش حماية "+fmt(R.m3.marginPct,1)+
+      "٪، هامش MCOV ‏"+fmt(R.m4.mcovMargin,1)+"٪، زحف مطلوب "+fmt(R.m5.creepReq,1)+
+      " mm (أساس طور-أرض)، بدء كورونا "+fmt(R.m6.vcRms,1)+" kV RMS، فقد عازل "+fmt(R.m7.lossW,3)+
+      " W، طاقة مخزنة "+fmt(R.m9.storedJ,1)+" J، متوسط تفريغ جزئي CSV ‏"+fmt(R.csv?R.csv.meanPd:null,1)+
+      " pC"+(csvSynthetic?" (اصطناعي SYNTHETIC)":"")+".",
+      "Live KPIs: Emax "+fmt(R.m1.emax)+" kV/cm, η "+fmt(R.m1.eta,3)+
+      ", Paschen air breakdown "+(R.m2.paschenValid?fmt(R.m2.vbAir)+" kV peak":"invalid (Paschen domain error, denominator ≤0)")+
+      ", protective margin "+fmt(R.m3.marginPct,1)+
+      "%, MCOV margin "+fmt(R.m4.mcovMargin,1)+"%, required creepage "+fmt(R.m5.creepReq,1)+
+      " mm (phase-earth basis), corona onset "+fmt(R.m6.vcRms,1)+" kV RMS, dielectric loss "+fmt(R.m7.lossW,3)+
+      " W, stored energy "+fmt(R.m9.storedJ,1)+" J, CSV mean PD "+fmt(R.csv?R.csv.meanPd:null,1)+
+      " pC"+(csvSynthetic?" (SYNTHETIC)":"")+".");
+  }
+  if(has(t,"باشن","paschen","انهيار غاز","gas breakdown"))
+    return T("قانون باشن: Vb=B·pd/[ln(A·pd)−ln(ln(1+1/γ))] بثوابت هواء تعليمية موسومة حية A="+fmt(v.paschA,3)+"، B="+fmt(v.paschB,1)+"، γ="+fmt(v.gamma,4)+". الحالي: "+
+      (R&&R.m2.paschenValid?"Vb هواء "+fmt(R.m2.vbAir)+" kV ذروة عند p·d ‏"+fmt(R.m2.pdTorrCm,1)+" Torr·cm، وتقدير SF6 التعليمي الموسوم "+fmt(R.m2.vbSf6)+" kV.":
+       "خطأ نطاق باشن — المقام ≤0 فلا Vb صالحاً هنا.")+" ليس تصميم فجوة.",
+      "Paschen's law: Vb=B·pd/[ln(A·pd)−ln(ln(1+1/γ))] with live labelled educational air constants A="+fmt(v.paschA,3)+", B="+fmt(v.paschB,1)+", γ="+fmt(v.gamma,4)+". Now: "+
+      (R&&R.m2.paschenValid?"air Vb "+fmt(R.m2.vbAir)+" kV peak at p·d "+fmt(R.m2.pdTorrCm,1)+" Torr·cm, labelled educational SF6 estimate "+fmt(R.m2.vbSf6)+" kV.":
+       "Paschen domain error — denominator ≤0, no valid Vb here.")+" Not gap design.");
+  if(has(t,"مجال","field","استغلال","utilization","متحد","كره","sphere","صفيح","plate")){
+    var geom=v.geometry||"coaxial";
+    var formulaAr=geom==="plate"?"صفيحتان: E=V/d وη=1.":
+      geom==="sphere"?"كرة-مستوى تقريب موسوم: Emax≈V/r (فجوة سطح-مستوى) وEavg=V/gap.":
+      "متحد المحور: Emax=V/(a·ln(b/a)) وEavg=V/(b−a).";
+    var formulaEn=geom==="plate"?"Parallel plate: E=V/d, η=1.":
+      geom==="sphere"?"Sphere-plane labelled approx.: Emax≈V/r (surface-to-plane gap), Eavg=V/gap.":
+      "Coaxial: Emax=V/(a·ln(b/a)), Eavg=V/(b−a).";
+    return T("عامل الاستغلال η=Eavg/Emax: كلما اقترب من 1 كان المجال أتجانس. الحالي Emax ‏"+fmt(R?R.m1.emax:null)+" kV/cm وη ‏"+fmt(R?R.m1.eta:null,3)+". "+formulaAr+
+      (R&&fin(R.m1.eta)&&R.m1.eta>1?" تنبيه: η>1 يعني انهيار التقريب.":""),
+      "Utilization η=Eavg/Emax: closer to 1 means a more uniform field. Now Emax "+fmt(R?R.m1.emax:null)+" kV/cm, η "+fmt(R?R.m1.eta:null,3)+". "+formulaEn+
+      (R&&fin(R.m1.eta)&&R.m1.eta>1?" Warning: η>1 means approximation breakdown.":""));
+  }
+  if(has(t,"تنسيق","coordination","bil","هامش","protective margin"))
+    return T("هامش الحماية =(BIL/Up−1)×100٪ = ‏"+fmt(R?R.m3.marginPct:null,1)+"٪ حالياً (هدفك المدخل "+fmt(v.margin_target,0)+"٪)، وعامل الأمان "+fmt(R?R.m3.sf:null,3)+"×. تعليمي — ليس تنسيقاً وفق IEC 60071.",
+      "Protective margin =(BIL/Up−1)×100% = "+fmt(R?R.m3.marginPct:null,1)+"% now (your entered target "+fmt(v.margin_target,0)+"%), safety factor "+fmt(R?R.m3.sf:null,3)+"×. Educational — not IEC 60071 coordination.");
+  if(has(t,"مانعه","arrester","mcov"))
+    return T("MCOV (kV RMS) يجب أن يغطي جهد طور-أرض المستمر "+fmt(R?R.m4.uph:null)+" kV؛ المختار هامشه "+fmt(R?R.m4.mcovMargin:null,1)+"٪، وTOV ‏"+fmt(R?R.m4.tov:null)+" kV بعامل تأريض مدخل، وUc/Ur≈"+fmt(R?R.m4.ucUr:null,3)+". تيار التفريغ مبسّط موسوم max(0,Uin−Up)/Z = "+fmt(R?R.m4.idis:null,3)+" kA. ليس اختياراً معتمداً.",
+      "MCOV (kV RMS) must cover continuous phase-earth voltage "+fmt(R?R.m4.uph:null)+" kV; selected margin "+fmt(R?R.m4.mcovMargin:null,1)+"%, TOV "+fmt(R?R.m4.tov:null)+" kV from user earthing factor, Uc/Ur≈"+fmt(R?R.m4.ucUr:null,3)+". Simplified labelled discharge current max(0,Uin−Up)/Z = "+fmt(R?R.m4.idis:null,3)+" kA. Not certified selection.");
+  if(has(t,"زحف","creepage","خلوص","clearance","تلوث","pollution"))
+    return T("الزحف المطلوب = (Um/√3) × زحف نوعي [mm/kV طور-أرض، أساس USCD مبسّط، ليس تصميم IEC 60815] = ‏"+fmt(R?R.m5.creepReq:null,1)+" mm، هامشه "+fmt(R?R.m5.creepMargin:null,2)+"٪. الخلوص تقدير مبسّط موسوم من BIL القسم 3: "+fmt(R?R.m5.clearanceM:null,3)+" m.",
+      "Required creepage = (Um/√3) × specific creepage [mm/kV phase-earth, USCD-style simplified, not IEC 60815 design] = "+fmt(R?R.m5.creepReq:null,1)+" mm, margin "+fmt(R?R.m5.creepMargin:null,2)+"%. Clearance is a labelled simplified estimate from Module 3 BIL: "+fmt(R?R.m5.clearanceM:null,3)+" m.");
+  if(has(t,"كورونا","corona","بيك","peek"))
+    return T("بيك: g0=31δm(1+0.308/√(δr)) kV/cm ذروة، D تباعد سلكين تقريبي وضغط جوي خاص بالقسم 6. بدء كورونا الحالي "+fmt(R?R.m6.vcRms:null,1)+" kV RMS طوري مقابل تشغيل "+fmt(R?R.m6.vop:null,1)+" kV (من Us القسم 4)، وفقد مبسّط موسوم طقس جيد "+fmt(R?R.m6.loss:null,3)+" kW/km/طور.",
+      "Peek: g0=31δm(1+0.308/√(δr)) kV/cm peak, D approx. two-wire spacing, Module 6 own atmospheric pressure. Corona onset now "+fmt(R?R.m6.vcRms:null,1)+" kV RMS phase vs operating "+fmt(R?R.m6.vop:null,1)+" kV (from Module 4 Us), labelled simplified fair-weather loss "+fmt(R?R.m6.loss:null,3)+" kW/km/phase.");
+  if(has(t,"تفريغ جزئي","partial discharge","دلتا","delta")||/\btan\b/.test(t)||t.indexOf("tanδ")>=0||t.indexOf("tan δ")>=0)
+    return T("فقد العازل P=ωCV²tanδ = ‏"+fmt(R?R.m7.lossW:null,3)+" W حالياً (التردد من القسم 6)، ومتوسط تفريغ CSV ‏"+fmt(R&&R.csv?R.csv.meanPd:null,1)+" pC"+(csvSynthetic?" (اصطناعي SYNTHETIC)":"")+". تشخيص تعليمي غير معاير — الحقيقي يحتاج قياساً معايراً وفق IEC 60270.",
+      "Dielectric loss P=ωCV²tanδ = "+fmt(R?R.m7.lossW:null,3)+" W now (frequency from Module 6), CSV mean PD "+fmt(R&&R.csv?R.csv.meanPd:null,1)+" pC"+(csvSynthetic?" (SYNTHETIC)":"")+". Educational uncalibrated diagnostics — real diagnosis needs calibrated IEC 60270 measurement.");
+  if(has(t,"عزل صلب","solid","طبق","layer","ويبول","weibull"))
+    return T("طبقتان متسلسلتان بتدرج سعوي AC لجهد v1 القسم 1: المجال الأعلى في εr الأصغر. الحالي طبقة1 "+fmt(R?R.m8.e1:null)+" kV/mm وطبقة2 "+fmt(R?R.m8.e2:null)+" kV/mm، وهامش الانهيار مقابل Uph القسم 4. في DC التوزيع مقاومي. قانون السمك شبيه بويبول موسوم تجريبياً وقيم Ebd مكافئ RMS.",
+      "Two series layers, AC capacitive grading at Module 1 v1: higher field in lower εr. Now layer 1 "+fmt(R?R.m8.e1:null)+" kV/mm, layer 2 "+fmt(R?R.m8.e2:null)+" kV/mm, breakdown margin vs Module 4 Uph. DC grading is resistive. Thickness law labelled Weibull-like empirical; Ebd RMS-equivalent.");
+  if(has(t,"اختبار","طاقه","مقسم","divider")||/\b(test|stored)\b/.test(t))
+    return T("⚡ جهد اختبار تعليمي "+fmt(R?R.m9.utest:null)+" kV RMS (من Us القسم 4) وطاقة مخزنة "+fmt(R?R.m9.storedJ:null,1)+" J — عاملها كحية، تفريغ وتأريض بمؤهلين فقط. نسبة المقسم "+fmt(R?R.m9.divRatio:null,1)+":1 وخرجه "+fmt(R?R.m9.divOutV:null,1)+" V"+(R&&R.m9.divOutV>50?" (فوق 50 V — خطر)":"")+". ليس إجراء اختبار.",
+      "⚡ Educational test voltage "+fmt(R?R.m9.utest:null)+" kV RMS (from Module 4 Us), stored energy "+fmt(R?R.m9.storedJ:null,1)+" J — treat as live; discharge/earth by qualified personnel only. Divider ratio "+fmt(R?R.m9.divRatio:null,1)+":1, output "+fmt(R?R.m9.divOutV:null,1)+" V"+(R&&R.m9.divOutV>50?" (above 50 V — hazardous)":"")+". Not a test procedure.");
+  if(has(t,"استيراد","تصدير")||/\b(csv|import|export)\b/.test(t))
+    return T("CSV بالترويسة الدقيقة date,voltage_kv,pd_pc,tan_delta_pct,capacitance_pf؛ حقول عشرية صارمة بلا فراغات، حد 10,000 سجل، الصفوف السيئة تُرفض مع السبب بلا تطبيع صامت، والعيّنة اصطناعية SYNTHETIC. صدّر CSV/JSON كاملاً من لوحة التحكم (يُحظر عند خطأ باشن/ترويسة).",
+      "CSV with exact header date,voltage_kv,pd_pc,tan_delta_pct,capacitance_pf; strict decimal fields with no spaces, 10,000-record cap, bad rows rejected with reasons, never silently normalised, sample SYNTHETIC. Export complete CSV/JSON from the dashboard (blocked on Paschen/header errors).");
+  if(has(t,"استخدام","how to use","شلون","كيف"))
+    return T("غيّر أي مدخل في الأقسام العشرة وستتحدث المؤشرات الأربعة عشر والرسوم فوراً. جرّب عيّنة CSV الاصطناعية أو الصق بياناتك، ثم صدّر النتائج من لوحة التحكم.",
+      "Edit any input in the ten modules and the 14 KPIs and charts update immediately. Try the synthetic CSV sample or paste your own data, then export from the dashboard.");
+  return null;
+}
+function askSabouna(){
+  var inp=$("sabInput"),q=inp.value.trim();if(!q||sabPending)return;inp.value="";
+  sabAdd(q,"me");
+  var local=localAnswer(q);
+  if(local){sabAdd(local,"bot");return;} /* local Q/A never enters remote history */
+  sabPending=true;$("sabSend").disabled=true;
+  var thinking=sabAdd(T("صابونة تفكّر…","Sabouna is thinking…"),"bot");
+  var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},20000):null;
+  function done(){sabPending=false;$("sabSend").disabled=false;if(timer)clearTimeout(timer);}
+  fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{method:"POST",
+    headers:{"Content-Type":"application/json"},
+    signal:ctrl?ctrl.signal:undefined,
+    body:JSON.stringify({message:q,project:"LAB 73 High Voltage & Electrical Insulation Engineering Lab",lang:lang,history:hist.slice(-10)})})
+  .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};}).catch(function(){return{ok:r.ok,j:null};});})
+  .then(function(res){
+    done();
+    if(res.ok&&res.j&&res.j.reply){thinking.textContent=res.j.reply;
+      hist.push({role:"user",content:q},{role:"assistant",content:res.j.reply});hist=hist.slice(-10);}
+    else thinking.textContent=T("صابونة غير متاحة حالياً للأسئلة العامة — جرّب سؤالاً عن مؤشرات المختبر وسأجيب محلياً من البيانات الحية.",
+      "Sabouna is currently unavailable for general questions — try asking about the lab KPIs and I will answer locally from live data.");
+  })
+  .catch(function(){done();thinking.textContent=T("تعذّر الوصول لصابونة للأسئلة العامة حالياً (انتهت المهلة أو انقطع الاتصال) — أسئلة المختبر والمؤشرات أجيب عنها محلياً من البيانات الحية.",
+    "Could not reach Sabouna for general questions right now (timeout or connection lost) — lab and KPI questions are answered locally from live data.");});
+}
+function renderQuick(){
+  var qs=[T("المؤشرات الحية","Live KPIs"),T("قانون باشن","Paschen's law"),
+    T("هامش الحماية","Protective margin"),T("بدء كورونا","Corona onset"),
+    T("الطاقة المخزنة","Stored energy"),T("سلامة الجهد العالي","HV safety")];
+  $("sabQuick").innerHTML="";
+  qs.forEach(function(q){var b=document.createElement("button");b.type="button";b.textContent=q;
+    b.addEventListener("click",function(){$("sabInput").value=q;askSabouna();});
+    $("sabQuick").appendChild(b);});
+}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-ar]").forEach(function(el){
+    var v=lang==="ar"?el.getAttribute("data-ar"):el.getAttribute("data-en");
+    if(v!==null)el.textContent=v;});
+  document.querySelectorAll("[data-aria-ar]").forEach(function(el){
+    el.setAttribute("aria-label",lang==="ar"?el.getAttribute("data-aria-ar"):el.getAttribute("data-aria-en"));});
+  $("langBtn").textContent=lang==="ar"?"English":"العربية";
+  $("langBtn").setAttribute("lang",lang==="ar"?"en":"ar");
+  renderLog();
+  if(expStatusState)$("expStatus").textContent=T(expStatusState.ar,expStatusState.en);
+  $("sabInput").setAttribute("aria-label",T("اسأل صابونة AI","Ask Sabouna AI"));
+  $("sabInput").placeholder=T("اسأل صابونة عن المختبر أو مؤشراته…","Ask Sabouna about the lab or its KPIs…");
+  var open=$("sabPanel").classList.contains("open");
+  $("sabBtn").setAttribute("aria-label",open?T("أغلق صابونة AI","Close Sabouna AI"):T("افتح صابونة AI","Open Sabouna AI"));
+  var saved={};
+  for(var m=1;m<=10;m++)FIELDS[m].forEach(function(f){var el=$("in_"+f[0]);if(el)saved[f[0]]=el.value;});
+  buildFields();
+  Object.keys(saved).forEach(function(k){var el=$("in_"+k);if(el)el.value=saved[k];});
+  renderQuick();recompute();
+  if(reduced)frame(0); /* redraw hero caption in new language */
+}
+/* Animation System v2 living hero: single rAF, DPR<=1.5, pause hidden, reduced-motion static */
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var particles=[],pointer={x:-9999,y:-9999};
+var canvasSizeCache={};
+function sizeCanvas(cv){
+  var key=cv.id||"cv",cached=canvasSizeCache[key];
+  if(cached)return cached;
+  var dpr=Math.min(1.5,window.devicePixelRatio||1);
+  var W=cv.clientWidth||window.innerWidth,H=cv.clientHeight||window.innerHeight;
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+  cached={w:W,h:H,dpr:dpr};canvasSizeCache[key]=cached;return cached;
+}
+function initParticles(){
+  var n=Math.max(26,Math.min(72,Math.round(window.innerWidth*window.innerHeight/26000)));
+  particles=[];
+  var cols=["#34d399","#38bdf8","#a78bfa"];
+  for(var i=0;i<n;i++)particles.push({x:Math.random()*window.innerWidth,
+    y:Math.random()*window.innerHeight,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,
+    r:1+Math.random()*2.2,c:cols[i%3]});
+}
+function drawBg(ctx,W,H){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(function(p){
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+    var dx=p.x-pointer.x,dy=p.y-pointer.y,d2=dx*dx+dy*dy;
+    if(d2<14400&&d2>1){var d=Math.sqrt(d2);p.x+=dx/d*1.4;p.y+=dy/d*1.4;}
+    ctx.globalAlpha=.75;ctx.fillStyle=p.c;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+  });
+  ctx.globalAlpha=1;
+  for(var i=0;i<particles.length;i++)for(var j=i+1;j<particles.length;j++){
+    var a=particles[i],b=particles[j],dx=a.x-b.x,dy=a.y-b.y;
+    if(dx*dx+dy*dy<11000){ctx.strokeStyle="rgba(56,189,248,.16)";
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+  }
+}
+function drawHero(ctx,W,H,t){
+  ctx.clearRect(0,0,W,H);
+  var cx=W*0.5,top=18,bottom=H-30;
+  /* field rings */
+  for(var k=0;k<4;k++){
+    var rr=34+k*30+Math.sin(t/700+k)*5;
+    ctx.strokeStyle="rgba(56,189,248,"+(0.35-k*0.06)+")";ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.ellipse(cx,(top+bottom)/2,rr*1.55,rr*0.95,0,0,Math.PI*2);ctx.stroke();
+  }
+  /* conductor */
+  ctx.strokeStyle="#e8f4ff";ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(cx-150,bottom);ctx.lineTo(cx+150,bottom);ctx.stroke();
+  /* insulator sheds */
+  var sheds=7;
+  for(var i=0;i<sheds;i++){
+    var y=top+18+i*((bottom-top-46)/(sheds-1));
+    var w=44+Math.sin(t/500+i*0.9)*3;
+    var grad=ctx.createLinearGradient(cx-w,y,cx+w,y);
+    grad.addColorStop(0,"rgba(167,139,250,.25)");grad.addColorStop(.5,"#38bdf8");grad.addColorStop(1,"rgba(52,211,153,.35)");
+    ctx.fillStyle=grad;
+    ctx.beginPath();ctx.ellipse(cx,y,w,10,0,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle="rgba(232,244,255,.55)";ctx.lineWidth=1;ctx.stroke();
+  }
+  ctx.strokeStyle="#cbd5e1";ctx.lineWidth=4;
+  ctx.beginPath();ctx.moveTo(cx,top);ctx.lineTo(cx,bottom-6);ctx.stroke();
+  /* lightning arcs both sides */
+  function arc(x0,phase,col){
+    ctx.strokeStyle=col;ctx.lineWidth=2.2;ctx.shadowColor=col;ctx.shadowBlur=12;
+    ctx.beginPath();var x=x0;ctx.moveTo(x,top+8);
+    for(var s=1;s<=8;s++){
+      var yy=top+8+s*((bottom-top-20)/8);
+      x=x0+Math.sin(t/130+phase+s*1.7)*16+(s%2?12:-12);
+      ctx.lineTo(x,yy);
+    }
+    ctx.stroke();ctx.shadowBlur=0;
+  }
+  arc(cx-120,0,"#fbbf24");arc(cx+120,2.4,"#a78bfa");
+  /* corona glow pulses */
+  for(var p=0;p<10;p++){
+    var ang=t/900+p*(Math.PI*2/10);
+    var gx=cx+Math.cos(ang)*120,gy=(top+bottom)/2+Math.sin(ang)*62;
+    ctx.fillStyle="rgba(52,211,153,.85)";
+    ctx.beginPath();ctx.arc(gx,gy,2.6,0,Math.PI*2);ctx.fill();
+  }
+  ctx.fillStyle="#9db8d2";ctx.font="700 13px system-ui";ctx.textAlign="center";
+  ctx.fillText(T("عازل معلق · كورونا · مجال كهربائي","Suspension insulator · corona · electric field"),cx,H-8);
+  ctx.textAlign="start";
+}
+var rafId=null, heroVisible=true;
+function frame(t){
+  rafId=null;
+  if(document.hidden)return;
+  var bg=$("mzCanvas"),hero=$("heroCanvas");
+  if(bg){var s=sizeCanvas(bg);var ctx=bg.getContext("2d");
+    ctx.setTransform(s.dpr,0,0,s.dpr,0,0);drawBg(ctx,s.w,s.h);}
+  if(hero&&heroVisible){var s2=sizeCanvas(hero);var hctx=hero.getContext("2d");
+    hctx.setTransform(s2.dpr,0,0,s2.dpr,0,0);drawHero(hctx,s2.w,s2.h,t||0);}
+  var doc=document.documentElement;
+  var max=doc.scrollHeight-window.innerHeight;
+  $("mzScroll").style.width=(max>0?(window.scrollY/max*100):0)+"%";
+  if(!reduced)rafId=requestAnimationFrame(frame);
+}
+function startAnim(){if(rafId===null&&!document.hidden)rafId=requestAnimationFrame(frame);}
+/* init */
+$("csvText").value=SAMPLE_CSV;
+$("sabInput").placeholder=T("اسأل صابونة عن المختبر أو مؤشراته…","Ask Sabouna about the lab or its KPIs…");
+buildFields();renderQuick();recompute();
+if(typeof IntersectionObserver!=="undefined"&&$("heroCanvas")){
+  new IntersectionObserver(function(en){heroVisible=en[0].isIntersecting;if(heroVisible)startAnim();},
+    {threshold:0.02}).observe($("heroCanvas"));}
+logEvent("بدأت جلسة LAB 73 — المؤشرات محسوبة من المدخلات الافتراضية وعيّنة CSV اصطناعية SYNTHETIC",
+  "LAB 73 session started — KPIs computed from default inputs, SYNTHETIC CSV sample analysed");
+$("langBtn").addEventListener("click",function(){lang=lang==="ar"?"en":"ar";applyLang();
+  logEvent("بُدّلت اللغة إلى العربية","Language switched to English");});
+$("csvAnalyze").addEventListener("click",function(){csvStale=false;recompute();
+  logEvent("حُلّل CSV: "+(lastCsv?lastCsv.rows.length:0)+" سجلاً صالحاً، "+(lastCsv?lastCsv.rejected.length:0)+" مرفوضاً",
+    "CSV analysed: "+(lastCsv?lastCsv.rows.length:0)+" valid, "+(lastCsv?lastCsv.rejected.length:0)+" rejected");});
+$("csvSample").addEventListener("click",function(){$("csvText").value=SAMPLE_CSV;
+  csvSynthetic=true;csvStale=false;recompute();
+  logEvent("استُعيدت عيّنة CSV الاصطناعية SYNTHETIC","SYNTHETIC CSV sample restored");});
+$("csvText").addEventListener("input",function(){
+  csvSynthetic=false;csvStale=true;
+  if($("csvText").value.length>2000000){
+    $("w10").textContent=T("⚠ نص CSV فوق حد اللصق 2,000,000 حرف — رُفض التحليل؛ قلّل النص (حد السجلات 10,000).",
+      "⚠ CSV text over the 2,000,000-character paste cap — analysis refused; reduce text (10,000-record cap).");
+    lastCsv={headerOk:false,rows:[],rejected:[],duplicates:[],empty:false,tooMany:true,headerSeen:true,refused:true};
+    lastR=null;renderKpisEmpty();renderCsv();drawCsvChart();return;}
+  recompute();
+  if(csvLogTimer)clearTimeout(csvLogTimer);
+  csvLogTimer=setTimeout(function(){
+    logEvent("عُدّل نص CSV وحُلّل: "+(lastCsv?lastCsv.rows.length:0)+" صالح، "+(lastCsv?lastCsv.rejected.length:0)+" مرفوض",
+      "CSV text edited and analysed: "+(lastCsv?lastCsv.rows.length:0)+" valid, "+(lastCsv?lastCsv.rejected.length:0)+" rejected");
+  },1500);});
+$("csvUploadBtn").addEventListener("click",function(){$("csvFile").click();});
+$("csvFile").addEventListener("change",function(ev){
+  var f=ev.target.files&&ev.target.files[0];if(!f)return;
+  if(f.size>5*1024*1024){$("w10").textContent=T("الملف أكبر من 5 MB — رُفض.","File larger than 5 MB — rejected.");
+    logEvent("رُفع ملف CSV أكبر من 5 MB ورُفض","CSV file over 5 MB uploaded and rejected");return;}
+  var rd=new FileReader();
+  rd.onload=function(){$("csvText").value=String(rd.result||"");csvSynthetic=false;csvStale=false;recompute();
+    logEvent("رُفع ملف CSV وحُلّل","CSV file uploaded and analysed");};
+  rd.onerror=function(){$("w10").textContent=T("تعذّرت قراءة الملف.","Could not read the file.");};
+  rd.readAsText(f);
+});
+function exportFail(kind){
+  var reason=exportBlockReason()||["لا نتائج صالحة للتصدير","No valid results to export"];
+  setExpStatus(reason[0],reason[1]);
+  logEvent("فشل تصدير "+kind+": "+reason[0],"Export "+kind+" failed: "+reason[1]);
+}
+$("expCsv").addEventListener("click",function(){
+  var d=exportData();
+  if(!d){exportFail("CSV");return;}
+  var lines=["section_ar,section_en,key_ar,key_en,value,unit"];
+  function row(secAr,secEn,keyAr,keyEn,val,unit){
+    lines.push([secAr,secEn,keyAr,keyEn,val,unit||""].map(csvCell).join(","));}
+  row("بيانات وصفية","Metadata","المختبر","Lab",d.lab,"");
+  row("بيانات وصفية","Metadata","المطور","Developer",d.developer,"");
+  row("بيانات وصفية","Metadata","الطابع الزمني","Timestamp",d.timestamp,"ISO");
+  row("بيانات وصفية","Metadata","اللغة","Language",d.language,"");
+  row("بيانات وصفية","Metadata","تعليمي فقط","Educational only",d.educational_only,"");
+  for(var m=1;m<=10;m++)FIELDS[m].forEach(function(f){
+    row("مدخلات","Inputs",f[1],f[0]+" — "+f[2],d.inputs[f[0]],f[3]||"");});
+  Object.keys(d.kpis).forEach(function(k){row("مؤشرات","KPIs",k,k,d.kpis[k],"");});
+  Object.keys(d.details).forEach(function(k){
+    var val=d.details[k];
+    if(val&&typeof val==="object"&&!Array.isArray(val)){
+      /* flatten e.g. creepage_required_all_classes_mm {a..e} into per-class rows */
+      Object.keys(val).forEach(function(sub){
+        row("تفاصيل","Details",k+"."+sub,k+"."+sub,val[sub],
+          k==="creepage_required_all_classes_mm"?"mm":"");});
+    }else row("تفاصيل","Details",k,k,Array.isArray(val)?JSON.stringify(val):val,"");});
+  ["synthetic","edited_since_explicit_analysis","results_current","header_ok","empty",
+   "too_many_records","valid_records","rejected_count","mean_pd_pc","max_pd_pc","min_pd_pc",
+   "mean_voltage_kv","mean_tan_delta_pct","max_tan_delta_pct","mean_capacitance_pf",
+   "records_above_threshold","pd_threshold_pc","regression_slope_pc_per_kv",
+   "regression_intercept_pc","regression_r2"].forEach(function(k){
+    row("إحصاءات CSV","CSV statistics",k,k,d.csv[k],"");});
+  row("إحصاءات CSV","CSV statistics","تواريخ مكررة","Duplicate dates",
+    (d.csv.duplicate_dates||[]).join(" "),"");
+  (d.csv.rejected||[]).forEach(function(r){
+    row("صفوف CSV مرفوضة","Rejected CSV rows","سطر "+r.line,"line "+r.line,r.reason+" | "+r.text,"");});
+  download("lab73-high-voltage-insulation-results.csv",lines.join("\n"),"text/csv");
+  setExpStatus("صُدّر CSV كاملاً","Complete CSV exported");
+  logEvent("صُدّرت النتائج CSV كاملة","Complete results exported as CSV");});
+$("expJson").addEventListener("click",function(){
+  var d=exportData();
+  if(!d){exportFail("JSON");return;}
+  download("lab73-high-voltage-insulation-results.json",JSON.stringify(d,null,2),"application/json");
+  setExpStatus("صُدّر JSON كاملاً","Complete JSON exported");
+  logEvent("صُدّرت النتائج JSON كاملة","Complete results exported as JSON");});
+$("sabBtn").addEventListener("click",function(){
+  var p=$("sabPanel"),open=!p.classList.contains("open");
+  p.classList.toggle("open",open);
+  $("sabBtn").setAttribute("aria-expanded",String(open));
+  $("sabBtn").setAttribute("aria-label",open?T("أغلق صابونة AI","Close Sabouna AI"):T("افتح صابونة AI","Open Sabouna AI"));
+  if(open&&$("sabMsgs").children.length===0)
+    sabAdd(T("هلا! أنا صابونة AI، مساعد هذا المختبر. اسألني عن المؤشرات الحية أو أي قسم من الأقسام العشرة.",
+      "Hi! I am Sabouna AI, this lab's assistant. Ask me about the live KPIs or any of the ten modules."),"bot");
+  if(open)$("sabInput").focus();
+});
+function closeSabouna(){
+  $("sabPanel").classList.remove("open");
+  $("sabBtn").setAttribute("aria-expanded","false");
+  $("sabBtn").setAttribute("aria-label",T("افتح صابونة AI","Open Sabouna AI"));
+  $("sabBtn").focus();
+}
+$("sabClose").addEventListener("click",closeSabouna);
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&$("sabPanel").classList.contains("open"))closeSabouna();});
+$("sabSend").addEventListener("click",askSabouna);
+$("sabInput").addEventListener("keydown",function(e){if(e.key==="Enter")askSabouna();});
+var pointerRaf=false;
+function queuePointerUi(){
+  if(pointerRaf)return;pointerRaf=true;
+  requestAnimationFrame(function(){
+    pointerRaf=false;
+    var g=$("mzGlow");
+    if(g)g.style.transform="translate("+(pointer.x-170)+"px,"+(pointer.y-170)+"px)";
+    var btn=$("sabBtn");if(btn){
+      var r=btn.getBoundingClientRect();
+      var dx=pointer.x-(r.left+r.width/2),dy=pointer.y-(r.top+r.height/2);
+      var d=Math.max(1,Math.hypot(dx,dy));
+      btn.querySelectorAll(".pupil").forEach(function(p){
+        p.style.transform="translate("+(dx/d*3.5)+"px,"+(dy/d*3.5)+"px)";});
+    }
+  });
+}
+document.addEventListener("pointermove",function(e){
+  pointer.x=e.clientX;pointer.y=e.clientY;queuePointerUi();
+},{passive:true});
+document.addEventListener("touchmove",function(e){
+  if(e.touches&&e.touches[0]){pointer.x=e.touches[0].clientX;pointer.y=e.touches[0].clientY;
+    queuePointerUi();}
+},{passive:true});
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){if(rafId!==null){cancelAnimationFrame(rafId);rafId=null;}}
+  else startAnim();});
+var resizeTimer=null;
+window.addEventListener("resize",function(){
+  if(resizeTimer)clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(function(){canvasSizeCache={};initParticles();recompute();startAnim();},150);});
+initParticles();
+if(reduced){frame(0);}else startAnim();
+</script>
+</body>
+</html>

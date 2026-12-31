@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this lab, please cite it as below."
+title: "LAB 73 — High Voltage & Electrical Insulation Engineering Lab"
+authors:
+  - given-names: "Mortada"
+    family-names: "Frank Walter"
+    alias: "المطور مرتضى / Developer Mortada (MURTAZA)"
+version: "1.0.0"
+date-released: "2026-12-31"
+url: "https://murtaza-omr.github.io/lab-high-voltage-insulation/"
+repository-code: "https://github.com/Murtaza-omr/lab-high-voltage-insulation"
+license: MIT
+abstract: "Interactive bilingual educational high-voltage and insulation lab: electric field and geometry, Paschen gas breakdown, insulation coordination, surge arrester MCOV, creepage and clearances, Peek corona, partial discharge and tan-delta diagnostics, solid/liquid insulation and field grading, educational test voltage and stored energy, strict PD/tan-delta CSV analysis. Educational only, simplified models labelled, synthetic CSV sample, prominent HV safety warning."
